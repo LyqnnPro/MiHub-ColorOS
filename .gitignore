@@ -1,0 +1,16 @@
+# Only our own work belongs here: no vendor apps, decompiled code, phone dumps or toolchains.
+/analysis/
+/apks/
+/reference/
+/releases/
+/private/
+/research/
+/tools/*
+build/
+.gradle/
+local.properties
+*.log
+*.keystore
+*.jks
+!/tools/build.sh
+!/tools/release.sh

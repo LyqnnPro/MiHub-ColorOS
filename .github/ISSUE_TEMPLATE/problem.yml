@@ -1,0 +1,20 @@
+name: Something does not work
+description: A crash, a missing device, a wrong picture or battery
+labels: [problem]
+body:
+  - type: input
+    id: device
+    attributes: {label: Accessory, description: Maker and full model name, placeholder: Xiaomi Watch S1}
+    validations: {required: true}
+  - type: input
+    id: phone
+    attributes: {label: Phone and ColorOS version, placeholder: "OnePlus 13, ColorOS 17.0.2"}
+    validations: {required: true}
+  - type: textarea
+    id: what
+    attributes: {label: What did you do, what happened, what did you expect?}
+    validations: {required: true}
+  - type: textarea
+    id: report
+    attributes: {label: Report from the app, description: "MiHub, Report a problem, Share. Paste the text here. It has no names, addresses or account data.", render: text}
+    validations: {required: true}

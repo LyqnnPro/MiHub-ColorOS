@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="page">#000000</color>
+    <color name="card">#1A1A1A</color>
+    <color name="card_pressed">#2B2B2B</color>
+    <color name="text">#E6FFFFFF</color>
+    <color name="text_second">#8CFFFFFF</color>
+    <color name="text_value">#66FFFFFF</color>
+    <color name="divider">#33FFFFFF</color>
+    <color name="accent">#198CFF</color>
+    <color name="switch_off">#535353</color>
+    <color name="glass">#1F1F1F</color>
+    <color name="glass_edge">#363636</color>
+    <color name="well">#262626</color>
+    <color name="good">#2BD94A</color>
+    <color name="warn">#FF8F2E</color>
+</resources>

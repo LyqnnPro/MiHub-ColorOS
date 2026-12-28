@@ -1,0 +1,1115 @@
+{
+ "0265": {
+  "name": "Magic Trackpad",
+  "kind": "MOUSE",
+  "anc": false,
+  "two": false,
+  "colors": [
+   {
+    "id": "white",
+    "name": "White",
+    "zh": "白色",
+    "hex": "F5F5F7",
+    "src": "MK2D3"
+   },
+   {
+    "id": "black",
+    "name": "Black",
+    "zh": "黑色",
+    "hex": "1D1D1F",
+    "src": "MMMP3"
+   }
+  ]
+ },
+ "0269": {
+  "name": "Magic Mouse",
+  "kind": "MOUSE",
+  "anc": false,
+  "two": false,
+  "colors": [
+   {
+    "id": "white",
+    "name": "White",
+    "zh": "白色",
+    "hex": "F5F5F7",
+    "src": "MK2E3"
+   },
+   {
+    "id": "black",
+    "name": "Black",
+    "zh": "黑色",
+    "hex": "1D1D1F",
+    "src": "MMMQ3"
+   }
+  ]
+ },
+ "029a": {
+  "name": "Magic Keyboard with Touch ID",
+  "kind": "KEYBOARD",
+  "anc": false,
+  "two": false,
+  "colors": [
+   {
+    "id": "white",
+    "name": "White",
+    "zh": "白色",
+    "hex": "F5F5F7",
+    "src": "MK293"
+   }
+  ]
+ },
+ "029c": {
+  "name": "Magic Keyboard",
+  "kind": "KEYBOARD",
+  "anc": false,
+  "two": false,
+  "colors": [
+   {
+    "id": "white",
+    "name": "White",
+    "zh": "白色",
+    "hex": "F5F5F7",
+    "src": "MK2A3"
+   }
+  ]
+ },
+ "029f": {
+  "name": "Magic Keyboard with Numeric Keypad",
+  "kind": "KEYBOARD",
+  "anc": false,
+  "two": false,
+  "colors": [
+   {
+    "id": "white",
+    "name": "White",
+    "zh": "白色",
+    "hex": "F5F5F7",
+    "src": "MK2C3"
+   },
+   {
+    "id": "black",
+    "name": "Black",
+    "zh": "黑色",
+    "hex": "1D1D1F",
+    "src": "MMMR3"
+   }
+  ]
+ },
+ "0320": {
+  "name": "Magic Keyboard (USB-C)",
+  "kind": "KEYBOARD",
+  "anc": false,
+  "two": false,
+  "colors": [
+   {
+    "id": "white",
+    "name": "White",
+    "zh": "白色",
+    "hex": "F5F5F7",
+    "src": "MXCL3"
+   }
+  ]
+ },
+ "0321": {
+  "name": "Magic Keyboard with Touch ID (USB-C)",
+  "kind": "KEYBOARD",
+  "anc": false,
+  "two": false,
+  "colors": [
+   {
+    "id": "white",
+    "name": "White",
+    "zh": "白色",
+    "hex": "F5F5F7",
+    "src": "MXCK3"
+   }
+  ]
+ },
+ "0322": {
+  "name": "Magic Keyboard with Numeric Keypad (USB-C)",
+  "kind": "KEYBOARD",
+  "anc": false,
+  "two": false,
+  "colors": [
+   {
+    "id": "white",
+    "name": "White",
+    "zh": "白色",
+    "hex": "F5F5F7",
+    "src": "MXK73"
+   },
+   {
+    "id": "black",
+    "name": "Black",
+    "zh": "黑色",
+    "hex": "1D1D1F",
+    "src": "MXK83"
+   }
+  ]
+ },
+ "0323": {
+  "name": "Magic Mouse (USB-C)",
+  "kind": "MOUSE",
+  "anc": false,
+  "two": false,
+  "colors": [
+   {
+    "id": "white",
+    "name": "White",
+    "zh": "白色",
+    "hex": "F5F5F7",
+    "src": "MXK53"
+   },
+   {
+    "id": "black",
+    "name": "Black",
+    "zh": "黑色",
+    "hex": "1D1D1F",
+    "src": "MXK63"
+   }
+  ]
+ },
+ "0324": {
+  "name": "Magic Trackpad (USB-C)",
+  "kind": "MOUSE",
+  "anc": false,
+  "two": false,
+  "colors": [
+   {
+    "id": "white",
+    "name": "White",
+    "zh": "白色",
+    "hex": "F5F5F7",
+    "src": "MXK93"
+   },
+   {
+    "id": "black",
+    "name": "Black",
+    "zh": "黑色",
+    "hex": "1D1D1F",
+    "src": "MXKA3"
+   }
+  ]
+ },
+ "2002": {
+  "name": "AirPods (1st generation)",
+  "kind": "BUDS",
+  "anc": false,
+  "two": false,
+  "colors": [
+   {
+    "id": "white",
+    "name": "White",
+    "zh": "白色",
+    "hex": "F5F5F7",
+    "src": "MMEF2"
+   }
+  ]
+ },
+ "2006": {
+  "name": "Beats Solo³ Wireless",
+  "kind": "HEADPHONES",
+  "anc": false,
+  "two": false,
+  "colors": [
+   {
+    "id": "black",
+    "name": "Black",
+    "zh": "黑色",
+    "hex": "1D1D1F",
+    "src": "MX432"
+   },
+   {
+    "id": "red",
+    "name": "Red",
+    "zh": "红色",
+    "hex": "E0301E",
+    "src": "MX472"
+   },
+   {
+    "id": "rose_gold",
+    "name": "Rose Gold",
+    "zh": "Rose Gold",
+    "hex": "E0A9A4",
+    "src": "MX442"
+   },
+   {
+    "id": "satin_silver",
+    "name": "Satin Silver",
+    "zh": "Satin Silver",
+    "hex": "C9CACC",
+    "src": "MX452"
+   },
+   {
+    "id": "satin_gold",
+    "name": "Satin Gold",
+    "zh": "Satin Gold",
+    "hex": "E3C9AE",
+    "src": "MX462"
+   }
+  ]
+ },
+ "2009": {
+  "name": "Beats Studio³ Wireless",
+  "kind": "HEADPHONES",
+  "anc": true,
+  "two": false,
+  "colors": [
+   {
+    "id": "matte_black",
+    "name": "Matte Black",
+    "zh": "Matte Black",
+    "hex": "1D1D1F",
+    "src": "MX3X2"
+   },
+   {
+    "id": "white",
+    "name": "White",
+    "zh": "白色",
+    "hex": "F2F2F2",
+    "src": "MX3Y2"
+   },
+   {
+    "id": "blue",
+    "name": "Blue",
+    "zh": "蓝色",
+    "hex": "1F3A68",
+    "src": "MX402"
+   },
+   {
+    "id": "red",
+    "name": "Red",
+    "zh": "红色",
+    "hex": "B5121B",
+    "src": "MX412"
+   },
+   {
+    "id": "shadow_gray",
+    "name": "Shadow Gray",
+    "zh": "Shadow Gray",
+    "hex": "4A4038",
+    "src": "MXJA2"
+   }
+  ]
+ },
+ "200a": {
+  "name": "AirPods Max (Lightning)",
+  "kind": "HEADPHONES",
+  "anc": true,
+  "two": true,
+  "colors": [
+   {
+    "id": "space_gray",
+    "name": "Space Gray",
+    "zh": "深空灰色",
+    "hex": "4C4A4D",
+    "src": "airpods-max-select-spacegray-202011"
+   },
+   {
+    "id": "silver",
+    "name": "Silver",
+    "zh": "银色",
+    "hex": "D9DADC",
+    "src": "airpods-max-select-silver-202011"
+   },
+   {
+    "id": "sky_blue",
+    "name": "Sky Blue",
+    "zh": "天蓝色",
+    "hex": "7F9DBB",
+    "src": "airpods-max-select-skyblue-202011"
+   },
+   {
+    "id": "pink",
+    "name": "Pink",
+    "zh": "粉色",
+    "hex": "E4938B",
+    "src": "airpods-max-select-pink-202011"
+   },
+   {
+    "id": "green",
+    "name": "Green",
+    "zh": "绿色",
+    "hex": "B5C9AE",
+    "src": "airpods-max-select-green-202011"
+   }
+  ]
+ },
+ "200b": {
+  "name": "Powerbeats Pro",
+  "kind": "BUDS",
+  "anc": false,
+  "two": false,
+  "colors": [
+   {
+    "id": "black",
+    "name": "Black",
+    "zh": "黑色",
+    "hex": "1D1D1F",
+    "src": "MV6Y2"
+   },
+   {
+    "id": "ivory",
+    "name": "Ivory",
+    "zh": "Ivory",
+    "hex": "EBDCCF",
+    "src": "MV722"
+   },
+   {
+    "id": "moss",
+    "name": "Moss",
+    "zh": "Moss",
+    "hex": "4F4A33",
+    "src": "MV712"
+   },
+   {
+    "id": "navy",
+    "name": "Navy",
+    "zh": "Navy",
+    "hex": "1B3042",
+    "src": "MV702"
+   }
+  ]
+ },
+ "200c": {
+  "name": "Beats Solo Pro",
+  "kind": "HEADPHONES",
+  "anc": true,
+  "two": false,
+  "colors": [
+   {
+    "id": "black",
+    "name": "Black",
+    "zh": "黑色",
+    "hex": "1D1D1F",
+    "src": "MRJ62"
+   },
+   {
+    "id": "gray",
+    "name": "Gray",
+    "zh": "灰色",
+    "hex": "A89F99",
+    "src": "MRJ82"
+   },
+   {
+    "id": "ivory",
+    "name": "Ivory",
+    "zh": "Ivory",
+    "hex": "EFE6DA",
+    "src": "MRJ72"
+   },
+   {
+    "id": "red",
+    "name": "Red",
+    "zh": "红色",
+    "hex": "E8402F",
+    "src": "MRJC2"
+   },
+   {
+    "id": "light_blue",
+    "name": "Light Blue",
+    "zh": "Light Blue",
+    "hex": "49AEE6",
+    "src": "MRJ92"
+   },
+   {
+    "id": "dark_blue",
+    "name": "Dark Blue",
+    "zh": "Dark Blue",
+    "hex": "28336F",
+    "src": "MRJA2"
+   }
+  ]
+ },
+ "200d": {
+  "name": "Powerbeats (4th generation)",
+  "kind": "BUDS",
+  "anc": false,
+  "two": false,
+  "colors": [
+   {
+    "id": "black",
+    "name": "Black",
+    "zh": "黑色",
+    "hex": "1D1D1F",
+    "src": "MWNV2"
+   },
+   {
+    "id": "white",
+    "name": "White",
+    "zh": "白色",
+    "hex": "E8E8EE",
+    "src": "MWNW2"
+   },
+   {
+    "id": "red",
+    "name": "Red",
+    "zh": "红色",
+    "hex": "C4202F",
+    "src": "MWNX2"
+   }
+  ]
+ },
+ "200e": {
+  "name": "AirPods Pro (1st generation)",
+  "kind": "BUDS",
+  "anc": true,
+  "two": false,
+  "colors": [
+   {
+    "id": "white",
+    "name": "White",
+    "zh": "白色",
+    "hex": "F5F5F7",
+    "src": "MWP22"
+   }
+  ]
+ },
+ "200f": {
+  "name": "AirPods (2nd generation)",
+  "kind": "BUDS",
+  "anc": false,
+  "two": false,
+  "colors": [
+   {
+    "id": "white",
+    "name": "White",
+    "zh": "白色",
+    "hex": "F5F5F7",
+    "src": "MV7N2"
+   }
+  ]
+ },
+ "2010": {
+  "name": "Beats Flex",
+  "kind": "HEADPHONES",
+  "anc": false,
+  "two": false,
+  "colors": [
+   {
+    "id": "beats_black",
+    "name": "Beats Black",
+    "zh": "Beats Black",
+    "hex": "1D1D1F",
+    "src": "MYMC2"
+   },
+   {
+    "id": "yuzu_yellow",
+    "name": "Yuzu Yellow",
+    "zh": "Yuzu Yellow",
+    "hex": "E6F06C",
+    "src": "MYMD2"
+   },
+   {
+    "id": "smoke_gray",
+    "name": "Smoke Gray",
+    "zh": "Smoke Gray",
+    "hex": "DDE1E3",
+    "src": "MYME2"
+   },
+   {
+    "id": "flame_blue",
+    "name": "Flame Blue",
+    "zh": "Flame Blue",
+    "hex": "6BC4F0",
+    "src": "MYMG2"
+   }
+  ]
+ },
+ "2011": {
+  "name": "Beats Studio Buds",
+  "kind": "BUDS",
+  "anc": true,
+  "two": false,
+  "colors": [
+   {
+    "id": "black",
+    "name": "Black",
+    "zh": "黑色",
+    "hex": "1D1D1F",
+    "src": "MJ4X3"
+   },
+   {
+    "id": "white",
+    "name": "White",
+    "zh": "白色",
+    "hex": "F2F2F2",
+    "src": "MJ4Y3"
+   },
+   {
+    "id": "beats_red",
+    "name": "Beats Red",
+    "zh": "Beats Red",
+    "hex": "C4161C",
+    "src": "MJ503"
+   },
+   {
+    "id": "ocean_blue",
+    "name": "Ocean Blue",
+    "zh": "Ocean Blue",
+    "hex": "2B3F9E",
+    "src": "MMT73"
+   },
+   {
+    "id": "sunset_pink",
+    "name": "Sunset Pink",
+    "zh": "Sunset Pink",
+    "hex": "F6C9E0",
+    "src": "MMT83"
+   },
+   {
+    "id": "moon_gray",
+    "name": "Moon Gray",
+    "zh": "Moon Gray",
+    "hex": "9C9BA0",
+    "src": "MMT93"
+   }
+  ]
+ },
+ "2012": {
+  "name": "Beats Fit Pro",
+  "kind": "BUDS",
+  "anc": true,
+  "two": false,
+  "colors": [
+   {
+    "id": "beats_black",
+    "name": "Beats Black",
+    "zh": "Beats Black",
+    "hex": "1D1D1F",
+    "src": "MK2F3"
+   },
+   {
+    "id": "beats_white",
+    "name": "Beats White",
+    "zh": "Beats White",
+    "hex": "F2F2F2",
+    "src": "MK2G3"
+   },
+   {
+    "id": "stone_purple",
+    "name": "Stone Purple",
+    "zh": "Stone Purple",
+    "hex": "E3C3EA",
+    "src": "MK2H3"
+   },
+   {
+    "id": "sage_gray",
+    "name": "Sage Gray",
+    "zh": "Sage Gray",
+    "hex": "5D5C5B",
+    "src": "MK2J3"
+   },
+   {
+    "id": "tidal_blue",
+    "name": "Tidal Blue",
+    "zh": "Tidal Blue",
+    "hex": "2F4A74",
+    "src": "MPLL3"
+   },
+   {
+    "id": "volt_yellow",
+    "name": "Volt Yellow",
+    "zh": "Volt Yellow",
+    "hex": "D8EC2B",
+    "src": "MPLK3"
+   },
+   {
+    "id": "coral_pink",
+    "name": "Coral Pink",
+    "zh": "Coral Pink",
+    "hex": "FA8072",
+    "src": "MPLJ3"
+   }
+  ]
+ },
+ "2013": {
+  "name": "AirPods (3rd generation)",
+  "kind": "BUDS",
+  "anc": false,
+  "two": false,
+  "colors": [
+   {
+    "id": "white",
+    "name": "White",
+    "zh": "白色",
+    "hex": "F5F5F7",
+    "src": "MME73"
+   }
+  ]
+ },
+ "2014": {
+  "name": "AirPods Pro 2 (Lightning)",
+  "kind": "BUDS",
+  "anc": true,
+  "two": false,
+  "colors": [
+   {
+    "id": "white",
+    "name": "White",
+    "zh": "白色",
+    "hex": "F5F5F7",
+    "src": "MQD83"
+   }
+  ]
+ },
+ "2016": {
+  "name": "Beats Studio Buds +",
+  "kind": "BUDS",
+  "anc": true,
+  "two": false,
+  "colors": [
+   {
+    "id": "black_gold",
+    "name": "Black / Gold",
+    "zh": "Black / Gold",
+    "hex": "1D1D1F",
+    "src": "MQLH3"
+   },
+   {
+    "id": "ivory",
+    "name": "Ivory",
+    "zh": "Ivory",
+    "hex": "EFE6DA",
+    "src": "MQLJ3"
+   },
+   {
+    "id": "transparent",
+    "name": "Transparent",
+    "zh": "Transparent",
+    "hex": "C5CEDB",
+    "src": "MQLK3"
+   },
+   {
+    "id": "cosmic_silver",
+    "name": "Cosmic Silver",
+    "zh": "Cosmic Silver",
+    "hex": "A5A6A9",
+    "src": "MT2P3"
+   },
+   {
+    "id": "cosmic_pink",
+    "name": "Cosmic Pink",
+    "zh": "Cosmic Pink",
+    "hex": "DDA0A4",
+    "src": "MT2Q3"
+   }
+  ]
+ },
+ "2017": {
+  "name": "Beats Studio Pro",
+  "kind": "HEADPHONES",
+  "anc": true,
+  "two": false,
+  "colors": [
+   {
+    "id": "black",
+    "name": "Black",
+    "zh": "黑色",
+    "hex": "1D1D1F",
+    "src": "MQTP3"
+   },
+   {
+    "id": "navy",
+    "name": "Navy",
+    "zh": "Navy",
+    "hex": "22284A",
+    "src": "MQTQ3"
+   },
+   {
+    "id": "sandstone",
+    "name": "Sandstone",
+    "zh": "Sandstone",
+    "hex": "DDD5CC",
+    "src": "MQTR3"
+   },
+   {
+    "id": "deep_brown",
+    "name": "Deep Brown",
+    "zh": "Deep Brown",
+    "hex": "4A3732",
+    "src": "MQTT3"
+   }
+  ]
+ },
+ "2019": {
+  "name": "AirPods 4",
+  "kind": "BUDS",
+  "anc": false,
+  "two": false,
+  "colors": [
+   {
+    "id": "white",
+    "name": "White",
+    "zh": "白色",
+    "hex": "F5F5F7",
+    "src": "MXP63"
+   }
+  ]
+ },
+ "201a": {
+  "name": "Beats Pill",
+  "kind": "SPEAKER",
+  "anc": false,
+  "two": false,
+  "colors": [
+   {
+    "id": "matte_black",
+    "name": "Matte Black",
+    "zh": "Matte Black",
+    "hex": "1D1D1F",
+    "src": "MW443"
+   },
+   {
+    "id": "champagne_gold",
+    "name": "Champagne Gold",
+    "zh": "Champagne Gold",
+    "hex": "8A7862",
+    "src": "MW463"
+   }
+  ]
+ },
+ "201b": {
+  "name": "AirPods 4 (ANC)",
+  "kind": "BUDS",
+  "anc": true,
+  "two": false,
+  "colors": [
+   {
+    "id": "white",
+    "name": "White",
+    "zh": "白色",
+    "hex": "F5F5F7",
+    "src": "MXP93"
+   }
+  ]
+ },
+ "201d": {
+  "name": "Powerbeats Pro 2",
+  "kind": "BUDS",
+  "anc": true,
+  "two": false,
+  "colors": [
+   {
+    "id": "jet_black",
+    "name": "Jet Black",
+    "zh": "Jet Black",
+    "hex": "1D1D1F",
+    "src": "MX723"
+   },
+   {
+    "id": "quick_sand",
+    "name": "Quick Sand",
+    "zh": "Quick Sand",
+    "hex": "B8AFA6",
+    "src": "MX733"
+   },
+   {
+    "id": "electric_orange",
+    "name": "Electric Orange",
+    "zh": "Electric Orange",
+    "hex": "FF9410",
+    "src": "MX743"
+   },
+   {
+    "id": "hyper_purple",
+    "name": "Hyper Purple",
+    "zh": "Hyper Purple",
+    "hex": "B9BAF0",
+    "src": "MX753"
+   }
+  ]
+ },
+ "201f": {
+  "name": "AirPods Max (USB-C)",
+  "kind": "HEADPHONES",
+  "anc": true,
+  "two": true,
+  "colors": [
+   {
+    "id": "midnight",
+    "name": "Midnight",
+    "zh": "午夜色",
+    "hex": "2A313A",
+    "src": "airpods-max-select-202409-midnight_FV1"
+   },
+   {
+    "id": "starlight",
+    "name": "Starlight",
+    "zh": "星光色",
+    "hex": "CBBEB2",
+    "src": "airpods-max-select-202409-starlight_FV1"
+   },
+   {
+    "id": "blue",
+    "name": "Blue",
+    "zh": "蓝色",
+    "hex": "91AAB6",
+    "src": "airpods-max-select-202409-blue_FV1"
+   },
+   {
+    "id": "orange",
+    "name": "Orange",
+    "zh": "橙色",
+    "hex": "E2A48D",
+    "src": "airpods-max-select-202409-orange_FV1"
+   },
+   {
+    "id": "purple",
+    "name": "Purple",
+    "zh": "紫色",
+    "hex": "B0A7BC",
+    "src": "airpods-max-select-202409-purple_FV1"
+   }
+  ]
+ },
+ "2024": {
+  "name": "AirPods Pro 2 (USB-C)",
+  "kind": "BUDS",
+  "anc": true,
+  "two": false,
+  "colors": [
+   {
+    "id": "white",
+    "name": "White",
+    "zh": "白色",
+    "hex": "F5F5F7",
+    "src": "MTJV3"
+   }
+  ]
+ },
+ "2025": {
+  "name": "Beats Solo 4",
+  "kind": "HEADPHONES",
+  "anc": false,
+  "two": false,
+  "colors": [
+   {
+    "id": "matte_black",
+    "name": "Matte Black",
+    "zh": "Matte Black",
+    "hex": "1D1D1F",
+    "src": "MUW23"
+   },
+   {
+    "id": "slate_blue",
+    "name": "Slate Blue",
+    "zh": "Slate Blue",
+    "hex": "4D6E8F",
+    "src": "MUW43"
+   },
+   {
+    "id": "cloud_pink",
+    "name": "Cloud Pink",
+    "zh": "Cloud Pink",
+    "hex": "F0DEE6",
+    "src": "MUW33"
+   }
+  ]
+ },
+ "2026": {
+  "name": "Beats Solo Buds",
+  "kind": "BUDS",
+  "anc": false,
+  "two": false,
+  "colors": [
+   {
+    "id": "matte_black",
+    "name": "Matte Black",
+    "zh": "Matte Black",
+    "hex": "1D1D1F",
+    "src": "MUVW3"
+   },
+   {
+    "id": "storm_gray",
+    "name": "Storm Gray",
+    "zh": "Storm Gray",
+    "hex": "C5CDC9",
+    "src": "MUVY3"
+   },
+   {
+    "id": "arctic_purple",
+    "name": "Arctic Purple",
+    "zh": "Arctic Purple",
+    "hex": "BFC0E8",
+    "src": "MUVX3"
+   },
+   {
+    "id": "transparent_red",
+    "name": "Transparent Red",
+    "zh": "Transparent Red",
+    "hex": "B5121B",
+    "src": "MUW03"
+   }
+  ]
+ },
+ "2027": {
+  "name": "AirPods Pro 3",
+  "kind": "BUDS",
+  "anc": true,
+  "two": false,
+  "colors": [
+   {
+    "id": "white",
+    "name": "White",
+    "zh": "白色",
+    "hex": "F5F5F7",
+    "src": "airpods-pro-3-hero-select-202509"
+   }
+  ]
+ },
+ "202d": {
+  "name": "AirPods Max 2",
+  "kind": "HEADPHONES",
+  "anc": true,
+  "two": true,
+  "colors": [
+   {
+    "id": "midnight",
+    "name": "Midnight",
+    "zh": "午夜色",
+    "hex": "2A313A",
+    "src": "airpods-max-select-202409-midnight_FV1"
+   },
+   {
+    "id": "starlight",
+    "name": "Starlight",
+    "zh": "星光色",
+    "hex": "CBBEB2",
+    "src": "airpods-max-select-202409-starlight_FV1"
+   },
+   {
+    "id": "blue",
+    "name": "Blue",
+    "zh": "蓝色",
+    "hex": "91AAB6",
+    "src": "airpods-max-select-202409-blue_FV1"
+   },
+   {
+    "id": "orange",
+    "name": "Orange",
+    "zh": "橙色",
+    "hex": "E2A48D",
+    "src": "airpods-max-select-202409-orange_FV1"
+   },
+   {
+    "id": "purple",
+    "name": "Purple",
+    "zh": "紫色",
+    "hex": "B0A7BC",
+    "src": "airpods-max-select-202409-purple_FV1"
+   }
+  ]
+ },
+ "202f": {
+  "name": "Powerbeats Fit",
+  "kind": "BUDS",
+  "anc": true,
+  "two": false,
+  "colors": [
+   {
+    "id": "power_pink",
+    "name": "Power Pink",
+    "zh": "Power Pink",
+    "hex": "EBB0D3",
+    "src": "ME2L4"
+   }
+  ]
+ },
+ "2030": {
+  "name": "AirPods 5 (Wireless Charging Case)",
+  "kind": "BUDS",
+  "anc": true,
+  "two": false,
+  "colors": [
+   {
+    "id": "white",
+    "name": "White",
+    "zh": "白色",
+    "hex": "F5F5F7",
+    "src": "airpods-5-wcc-select-202609_FV1"
+   }
+  ]
+ },
+ "2032": {
+  "name": "AirPods 5",
+  "kind": "BUDS",
+  "anc": true,
+  "two": false,
+  "colors": [
+   {
+    "id": "white",
+    "name": "White",
+    "zh": "白色",
+    "hex": "F5F5F7",
+    "src": "airpods-5-select-202609_FV1"
+   }
+  ]
+ },
+ "2036": {
+  "name": "AirPods 5",
+  "kind": "BUDS",
+  "anc": true,
+  "two": false,
+  "colors": [
+   {
+    "id": "white",
+    "name": "White",
+    "zh": "白色",
+    "hex": "F5F5F7",
+    "src": "airpods-5-select-202609_FV1"
+   }
+  ]
+ },
+ "2037": {
+  "name": "AirPods 5",
+  "kind": "BUDS",
+  "anc": true,
+  "two": false,
+  "colors": [
+   {
+    "id": "white",
+    "name": "White",
+    "zh": "白色",
+    "hex": "F5F5F7",
+    "src": "airpods-5-select-202609_FV1"
+   }
+  ]
+ },
+ "2038": {
+  "name": "Beats 360",
+  "kind": "HEADPHONES",
+  "anc": true,
+  "two": true,
+  "colors": [
+   {
+    "id": "black",
+    "name": "Black",
+    "zh": "黑色",
+    "hex": "1D1D1F",
+    "src": "beats-360-hero-select-202609-black"
+   },
+   {
+    "id": "cloud",
+    "name": "Cloud",
+    "zh": "Cloud",
+    "hex": "DDD5CC",
+    "src": "beats-360-hero-select-202609-cloud"
+   },
+   {
+    "id": "pink",
+    "name": "Pink",
+    "zh": "粉色",
+    "hex": "E7B5DB",
+    "src": "beats-360-hero-select-202609-pink"
+   },
+   {
+    "id": "sky",
+    "name": "Sky",
+    "zh": "Sky",
+    "hex": "C3E4E6",
+    "src": "beats-360-hero-select-202609-sky"
+   }
+  ]
+ }
+}

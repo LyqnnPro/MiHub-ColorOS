@@ -1,0 +1,30 @@
+name: Device report
+description: Tell us how your accessory works with MiHub, also when everything is fine
+labels: [device]
+body:
+  - type: input
+    id: device
+    attributes: {label: Accessory, description: Maker and full model name, placeholder: Samsung Galaxy Buds3 Pro}
+    validations: {required: true}
+  - type: input
+    id: phone
+    attributes: {label: Phone and ColorOS version}
+    validations: {required: true}
+  - type: checkboxes
+    id: works
+    attributes:
+      label: What works?
+      options:
+        - label: Card in My Devices
+        - label: Right picture or icon
+        - label: Battery
+        - label: Left, right and case one by one (earbuds)
+        - label: A tap opens the right page
+  - type: input
+    id: app
+    attributes: {label: Is the app of the maker installed?, placeholder: "Galaxy Wearable: yes / no"}
+    validations: {required: true}
+  - type: textarea
+    id: report
+    attributes: {label: Report from the app, description: "MiHub, Report a problem, Share. Paste the text here.", render: text}
+    validations: {required: true}

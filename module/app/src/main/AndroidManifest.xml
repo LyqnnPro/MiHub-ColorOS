@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- The first one opens Quick Settings to wake My Devices, the second is for the mode without root, the third loads pictures
+         of Apple devices when the owner opens the colour page (Finishes.java). Nothing else goes online. -->
+    <uses-permission android:name="android.permission.EXPAND_STATUS_BAR" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Steps for ColorOS's step card. Asked for only when the owner switches that on. Read only. -->
+    <uses-permission android:name="android.permission.health.READ_STEPS" />
+    <uses-permission android:name="android.permission.health.READ_DISTANCE" />
+    <uses-permission android:name="android.permission.health.READ_ACTIVE_CALORIES_BURNED" />
+    <uses-permission android:name="android.permission.health.READ_HEALTH_DATA_IN_BACKGROUND" />
+
+    <queries>
+        <package android:name="com.heytap.mydevices" />
+        <package android:name="com.android.bluetooth" />
+        <package android:name="com.android.systemui" />
+        <package android:name="com.coloros.assistantscreen" />
+        <package android:name="com.xiaomi.wearable" />
+        <package android:name="com.mi.health" />
+        <package android:name="com.xiaomi.smarthome" />
+        <package android:name="com.xiaomi.hm.health" />
+        <package android:name="com.mi.earphone" />
+        <package android:name="com.samsung.android.app.watchmanager" />
+        <package android:name="com.huawei.health" />
+        <package android:name="com.hihonor.health" />
+        <package android:name="com.huami.watch.hmwatchmanager" />
+        <package android:name="com.garmin.android.apps.connectmobile" />
+        <package android:name="com.google.android.apps.wear.companion" />
+        <package android:name="com.fitbit.FitbitMobile" />
+        <package android:name="io.github.omegadestroyer.pairfree" />
+        <package android:name="me.weishu.kernelsu" />
+        <package android:name="com.rifsxd.ksunext" />
+        <package android:name="com.sukisu.nova" />
+        <package android:name="com.sukisu.ultra" />
+        <package android:name="com.topjohnwu.magisk" />
+        <package android:name="me.bmax.apatch" />
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".ui.App"
+        android:allowBackup="false"
+        android:description="@string/app_description"
+        android:enableOnBackInvokedCallback="true"
+        android:hasCode="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:localeConfig="@xml/locales"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.MiHub">
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <!-- Opened by My Devices when the app of an accessory is missing. It only shows a page. -->
+        <activity android:name=".ui.DeviceActivity" android:exported="true" />
+        <activity android:name=".ui.FinishActivity" />
+        <activity android:name=".ui.SetupActivity" />
+        <activity android:name=".ui.HelpActivity" />
+        <activity android:name=".ui.CreditsActivity" />
+        <!-- Health Connect shows this page when the owner asks what MiHub does with the steps. -->
+        <activity-alias
+            android:name=".ui.HealthPrivacy"
+            android:exported="true"
+            android:permission="android.permission.START_VIEW_PERMISSION_USAGE"
+            android:targetActivity=".ui.HelpActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW_PERMISSION_USAGE" />
+                <category android:name="android.intent.category.HEALTH_PERMISSIONS" />
+            </intent-filter>
+        </activity-alias>
+        <!-- Answers only the Shelf, and only when switched on. -->
+        <provider
+            android:name=".ui.StepsProvider"
+            android:authorities="dev.ale.mihub.coloros.steps"
+            android:exported="true" />
+        <activity android:name=".ui.ReportActivity" />
+        <service
+            android:name=".ui.Tiles$One"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/ic_launcher_mono"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+        <service
+            android:name=".ui.Tiles$Two"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/ic_launcher_mono"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+        <service
+            android:name=".ui.Tiles$Three"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/ic_launcher_mono"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+        <service
+            android:name=".ui.Tiles$Four"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/ic_launcher_mono"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+    </application>
+</manifest>

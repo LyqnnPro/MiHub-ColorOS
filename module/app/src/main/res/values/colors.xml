@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Measured on the Settings app of ColorOS 17. -->
+<resources>
+    <color name="page">#F0F1F2</color>
+    <color name="card">#FFFFFF</color>
+    <color name="card_pressed">#EDEDED</color>
+    <color name="text">#E6000000</color>
+    <color name="text_second">#8C000000</color>
+    <color name="text_value">#66000000</color>
+    <color name="divider">#1F000000</color>
+    <color name="accent">#0080FF</color>
+    <color name="switch_off">#D6D6D6</color>
+    <color name="glass">#F7F7F8</color>
+    <color name="glass_edge">#FFFFFF</color>
+    <color name="well">#F3F4F6</color>
+    <color name="good">#00B818</color>
+    <color name="warn">#FF7700</color>
+</resources>
