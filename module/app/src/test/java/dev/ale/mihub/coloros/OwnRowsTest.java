@@ -49,6 +49,22 @@ public class OwnRowsTest {
         assertEquals("{\"a\":1}", second.get(OwnRows.idOf(MAC)));
     }
 
+    @Test public void savedCardWithoutPictureIsRepaired() {
+        MapStore store = new MapStore();
+        store.data.put(OwnRows.OWN + "a", "1");
+        store.data.put(OwnRows.HOME + "a", "1\nx.router.y");
+        store.data.put(OwnRows.ROW + "a", "{\"name\":\"n\"}");
+        store.data.put(OwnRows.OWN + "b", "1");
+        store.data.put(OwnRows.HOME + "b", "2\nx.router.y");
+        store.data.put(OwnRows.ROW + "b", "{\"icon\":\"https://x/y.png\"}");
+        store.data.put(OwnRows.OWN + "c", "1");
+        store.data.put(OwnRows.ROW + "c", "{\"name\":\"bluetooth\"}");
+        OwnRows rows = new OwnRows(store);
+        assertTrue(rows.get("a").contains("\"icon\":\"\""));
+        assertEquals("{\"icon\":\"https://x/y.png\"}", rows.get("b"));
+        assertEquals("{\"name\":\"bluetooth\"}", rows.get("c"));
+    }
+
     @Test public void deleteAndClearKeepTheClaim() {
         MapStore store = new MapStore();
         OwnRows rows = new OwnRows(store);

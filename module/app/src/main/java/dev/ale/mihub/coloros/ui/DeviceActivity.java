@@ -147,7 +147,7 @@ public final class DeviceActivity extends Page {
         content.addView(kit.heading(R.string.about_device));
         LinearLayout c = kit.card();
         kit.add(c, kit.row(R.string.type, 0).value(getString(Device.typeName(d.kind()))));
-        kit.add(c, kit.row(R.string.found_by, 0).value(getString(d.fromHome() ? R.string.by_home : d.fromColorOs() ? R.string.by_coloros : R.string.by_bluetooth)));
+        kit.add(c, kit.row(R.string.found_by, 0).value(getString(d.fromHome() ? R.string.by_home : d.fromWifi() ? R.string.app_mi_wifi : d.fromColorOs() ? R.string.by_coloros : R.string.by_bluetooth)));
         if (apple != null) {
             kit.add(c, kit.row(R.string.model, 0).value(apple.name()));
             if (apple.noiseControl()) {
@@ -176,6 +176,7 @@ public final class DeviceActivity extends Page {
     private String missingApp(Device d) {
         if (d == null || d.fromColorOs()) return null;
         if (d.fromHome()) return client.version(Client.HOME) == null ? Client.HOME : null;
+        if (d.fromWifi()) return client.version(Client.MI_WIFI) == null ? Client.MI_WIFI : null;
         if (!d.kind().isWearable() || d.brand() == null) return null;
         for (String app : d.brand().wearApps) if (client.version(app) != null) return null;
         return d.brand().wearApps.isEmpty() ? null : d.brand().wearApps.get(0);

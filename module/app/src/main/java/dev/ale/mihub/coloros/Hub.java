@@ -24,7 +24,7 @@ public final class Hub {
             VALUE = "value", FILE = "file", INTENT = "intent", LIST = "list", OK = "ok", MODEL = "model", UNSURE = "unsure", DRESSED = "dressed", FACE = "face", FINISH = "finish", APPLE = "apple", APPLE_CHOSEN = "apple_chosen", CHANNEL = "channel", PARTS = "parts", BRAND = "brand";
     static final int CHANNEL_UNKNOWN = 0;
     public static final int CHANNEL_OPEN = 1, CHANNEL_REFUSED = 2;
-    public static final String FROM_BLUETOOTH = "bluetooth", FROM_HOME = "home", FROM_COLOROS = "coloros";
+    public static final String FROM_BLUETOOTH = "bluetooth", FROM_HOME = "home", FROM_WIFI = "wifi", FROM_COLOROS = "coloros";
 
     private static final int CODE = IBinder.FIRST_CALL_TRANSACTION;
 

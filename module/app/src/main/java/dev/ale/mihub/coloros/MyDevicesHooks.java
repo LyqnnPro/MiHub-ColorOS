@@ -17,6 +17,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.HandlerThread;
+import android.os.Looper;
 import android.util.TypedValue;
 
 import java.lang.reflect.Constructor;
@@ -39,6 +40,7 @@ final class MyDevicesHooks {
     private static final String PAIRED_MANAGER = "com.heytap.mydevices.core.paireddevice.PairedDeviceManager";
     private static final String DEVICE = "com.oplus.mydevices.domain.ports.device.IDevice";
     private static final String DEVICE_INFO = "com.oplus.mydevices.domain.entities.device.DeviceInfo";
+    private static final String HOME_PAGE = "com.oplus.mydevices.deviceui.devicecard.DeviceCardHomeActivity";
     private static final String PANEL = "com.oplus.mydevices.bluetooth.PluginPanelHostActivity";
     private static final String CARD_ACTION = "com.oplus.mydevices.quickapp.action.QuickAppCardAction";
     private static final String PANEL_DEVICE = "com.oplus.mydevices.domain.entities.plugin.PanelDevice";
@@ -74,6 +76,7 @@ final class MyDevicesHooks {
         hooks.install("my-devices picture", () -> showPicture(scanner, info));
         hooks.install("my-devices tap", this::openCompanionApp);
         hooks.install("my-devices home tap", this::openHomeDevice);
+        hooks.install("my-devices page", this::watchPage);
         hooks.install("my-devices panel icon", this::setPanelIcons);
         ListIcons widgets = new ListIcons(hooks, icon -> {
             IconSpec i = icon.isCustom() && !isPainted(icon.lit()) ? IconSpec.parse(icon.glyph()) : icon;
@@ -361,6 +364,27 @@ final class MyDevicesHooks {
             if (open != null) return open;
         }
         return null;
+    }
+
+    /** While the page is open, the list is asked for news once a minute. */
+    private void watchPage() throws Exception {
+        Class<?> page = hooks.find(HOME_PAGE);
+        Handler main = new Handler(Looper.getMainLooper());
+        hooks.after(page.getDeclaredMethod("onResume"), "page open", (self, args, result) -> {
+            Context context = ((Activity) self).getApplicationContext();
+            main.removeCallbacksAndMessages(HOME_PAGE);
+            new Runnable() {
+                @Override public void run() {
+                    Link.page(context);
+                    main.postDelayed(this, HOME_PAGE, HomeCards.REPEAT_MS);
+                }
+            }.run();
+            return result;
+        });
+        hooks.after(page.getDeclaredMethod("onPause"), "page closed", (self, args, result) -> {
+            main.removeCallbacksAndMessages(HOME_PAGE);
+            return result;
+        });
     }
 
     /** Stock has no tap action for cameras and routers. It logs that and does nothing, so we act right after it. */

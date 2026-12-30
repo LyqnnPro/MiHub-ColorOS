@@ -9,6 +9,7 @@ ColorOS calls the developer unverified. Tap *continue installation*, tick the bo
 |---|---|
 | Xiaomi watch or band | Mi Fitness |
 | Xiaomi camera, router, smart home | Xiaomi Home |
+| Router that is not in Xiaomi Home | Mi WiFi |
 | Older Mi Band, scale | Zepp Life |
 | Watch or band of another maker | the app of that maker |
 | Earbuds, headphones, speaker | nothing, only pair them |

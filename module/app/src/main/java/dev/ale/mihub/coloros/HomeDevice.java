@@ -18,6 +18,10 @@ record HomeDevice(String did, String model, String name, String room, String pic
 
     HomeDevice withOnline(Boolean state) { return new HomeDevice(did, model, name, room, picture, state, kind); }
 
+    HomeDevice withPicture(String link) { return new HomeDevice(did, model, name, room, link, online, kind); }
+
+    boolean fromWifi() { return WifiRouters.is(did); }
+
     /** Never contains Xiaomi's own device number, because My Devices may pass entry ids on. */
     String cardId() { return OwnRows.idOf("xiaomi-home:" + did); }
 }

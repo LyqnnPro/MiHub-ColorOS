@@ -47,11 +47,14 @@ record Device(String id, String name, Kind kind, String source, boolean shown, b
     }
 
     /** Audio of another maker, whose settings only an app of its own can change. */
-    boolean otherAudio() { return kind.isAudio() && apple == 0 && brand != Brand.XIAOMI && brand != Brand.OPPO && !fromHome() && !airPodsByName(); }
+    boolean otherAudio() { return kind.isAudio() && apple == 0 && brand != Brand.XIAOMI && brand != Brand.OPPO && !fromHome() && !fromWifi() && !airPodsByName(); }
 
     private boolean airPodsByName() { return !airPods().isEmpty() || name.toLowerCase(java.util.Locale.ROOT).contains("beats"); }
 
     boolean fromHome() { return Hub.FROM_HOME.equals(source); }
+
+    /** A router only Mi WiFi knows. */
+    boolean fromWifi() { return Hub.FROM_WIFI.equals(source); }
 
     boolean fromColorOs() { return Hub.FROM_COLOROS.equals(source); }
 

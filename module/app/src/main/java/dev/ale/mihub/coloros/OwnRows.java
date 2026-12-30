@@ -23,6 +23,8 @@ final class OwnRows {
     }
 
     static final String FILE = "mihub_coloros";
+    /** My Devices stops with an error on a card whose picture is missing. An empty text is fine. */
+    static final String NO_PICTURE = "";
     static final String HOME = "home:";
     static final String ROW = "row:";
     static final String OWN = "own:";
@@ -52,6 +54,17 @@ final class OwnRows {
                 .filter(e -> e.getKey().startsWith(ROW) && !isJson(e.getValue())).map(Map.Entry::getKey).toList();
         broken.forEach(values::remove);
         if (!broken.isEmpty()) store.remove(broken);
+        values.replaceAll((k, v) -> k.startsWith(ROW) && values.containsKey(HOME + k.substring(ROW.length())) ? withPicture(v) : v);
+    }
+
+    /** Up to version 1.0.0-beta17 a device without a picture was saved without this field. */
+    private static String withPicture(String row) {
+        try {
+            org.json.JSONObject o = new org.json.JSONObject(row);
+            return o.has("icon") && !o.isNull("icon") ? row : o.put("icon", NO_PICTURE).put("rawIcon", NO_PICTURE).toString();
+        } catch (org.json.JSONException e) {
+            return row;
+        }
     }
 
     /** My Devices uses the MD5 of the upper-case address as its entry id. */

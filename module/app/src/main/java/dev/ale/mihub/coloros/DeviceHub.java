@@ -121,7 +121,7 @@ final class DeviceHub implements Hub.Handler {
                     seen.add(id);
                     continue;
                 }
-                String source = !own ? Hub.FROM_COLOROS : rows.isHome(id) ? Hub.FROM_HOME : Hub.FROM_BLUETOOTH;
+                String source = !own ? Hub.FROM_COLOROS : rows.isHome(id) ? WifiRouters.is(rows.homeTarget(id)[0]) ? Hub.FROM_WIFI : Hub.FROM_HOME : Hub.FROM_BLUETOOTH;
                 Bundle b = entry(id, (String) Hooks.call(card, "getDeviceName"), kind, source, true, own);
                 boolean online = (Boolean) Hooks.call(card, "isConnected");
                 b.putInt(Hub.BATTERY, d == null ? -1 : battery(d));
@@ -145,7 +145,7 @@ final class DeviceHub implements Hub.Handler {
         });
         smart.forEach((id, h) -> {
             if (out.containsKey(id)) return;
-            Bundle b = entry(id, h.name(), h.kind(), Hub.FROM_HOME, false, true);
+            Bundle b = entry(id, h.name(), h.kind(), h.fromWifi() ? Hub.FROM_WIFI : Hub.FROM_HOME, false, true);
             details(b, h);
             out.put(id, b);
         });
@@ -186,7 +186,7 @@ final class DeviceHub implements Hub.Handler {
         b.putBoolean(Hub.CONNECTED, Boolean.TRUE.equals(h.online()));
         b.putBoolean(Hub.UNSURE, h.online() == null);
         b.putInt(Hub.BATTERY, -1);
-        b.putBoolean(Hub.HAS_PICTURE, h.picture() != null);
+        b.putBoolean(Hub.HAS_PICTURE, h.picture() != null || b.getLong(Hub.FACE) > 0);
     }
 
     /** Null for things that are no accessories. */

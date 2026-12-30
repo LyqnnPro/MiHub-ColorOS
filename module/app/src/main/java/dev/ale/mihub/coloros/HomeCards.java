@@ -1,7 +1,5 @@
 package dev.ale.mihub.coloros;
 
-import android.app.Activity;
-import android.app.Application;
 import android.content.BroadcastReceiver;
 import android.content.ContentProviderClient;
 import android.content.Context;
@@ -27,10 +25,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/** Shows Xiaomi Home devices in My Devices. Runs in the process that owns the device list. */
+/** Shows Xiaomi Home devices and Mi WiFi routers in My Devices. Runs in the process that owns the device list. */
 final class HomeCards {
-    private static final String HOME_PAGE = "DeviceCardHomeActivity";
-    private static final long REPEAT_MS = 60_000;
+    static final long REPEAT_MS = 60_000;
     private static final long MIN_GAP_MS = 5_000;
     private static final long PANEL_GAP_MS = 5 * 60_000;
     private static final int GIVE_UP_AFTER = 3;
@@ -48,10 +45,13 @@ final class HomeCards {
     private final Handler handler;
     private final Map<String, HomeDevice> shown = new HashMap<>();
     private final OfflineCheck offline = new OfflineCheck();
-    private boolean pageOpen;
     private int silent;
     private volatile long lastAsk;
     private volatile List<HomeDevice> known = List.of();
+    private List<HomeDevice> homes, routers;
+    /** Questions to Mi WiFi without an answer. */
+    private int unanswered;
+    private long lastRouterAsk = -PANEL_GAP_MS;
 
     HomeCards(Hooks hooks, Context context, OwnRows rows, Object observer, Class<?> info) throws Exception {
         this.hooks = hooks;
@@ -70,10 +70,12 @@ final class HomeCards {
         thread.start();
         handler = new Handler(thread.getLooper());
         known = saved();
+        homes = known.stream().filter(d -> !d.fromWifi()).toList();
+        routers = known.stream().filter(HomeDevice::fromWifi).toList();
     }
 
     void start() {
-        ((Application) context.getApplicationContext()).registerActivityLifecycleCallbacks(new PageWatcher());
+        Link.onPage(context, hooks, handler, this::askSoon);
         IntentFilter filter = new IntentFilter(Intent.ACTION_PACKAGE_REMOVED);
         filter.addAction(Intent.ACTION_PACKAGE_ADDED);
         filter.addAction(Intent.ACTION_PACKAGE_CHANGED);
@@ -82,11 +84,21 @@ final class HomeCards {
         context.registerReceiver(new BroadcastReceiver() {
             @Override
             public void onReceive(Context c, Intent intent) {
-                if (intent.getData() == null || !Link.PKG_XIAOMI_HOME.equals(intent.getData().getSchemeSpecificPart())) return;
+                if (intent.getData() == null || !Set.of(Link.PKG_XIAOMI_HOME, Link.PKG_MI_WIFI).contains(intent.getData().getSchemeSpecificPart())) return;
                 // During an update the old version is "removed" first. The new one follows in a moment.
                 if (!intent.getBooleanExtra(Intent.EXTRA_REPLACING, false)) schedule(500);
             }
         }, filter, Context.RECEIVER_EXPORTED);
+        Link.onRouters(context, hooks, handler, (text, pictures) -> hooks.install("mi-wifi cards", () -> {
+            unanswered = 0;
+            routers = WifiRouters.read(text);
+            for (HomeDevice d : routers) {
+                byte[] picture = pictures.getByteArray(d.did().substring(WifiRouters.PREFIX.length()));
+                // Forgetting the card makes the next step draw it again.
+                if (picture != null && CardPicture.keepFace(context, d.cardId(), picture)) shown.remove(d.cardId());
+            }
+            show();
+        }));
         schedule(2_000);
     }
 
@@ -132,7 +144,7 @@ final class HomeCards {
         rows.setHomes(list.toString());
     }
 
-    /** Our app is open, so its list should be fresh. */
+    /** The page of My Devices or our app is open, so the list should be fresh. */
     void askSoon() { if (SystemClock.elapsedRealtime() - lastAsk > MIN_GAP_MS) schedule(0); }
 
     /** The panel is being drawn. Asks again now and then, so its state is not from yesterday. */
@@ -163,6 +175,7 @@ final class HomeCards {
     void refresh() {
         lastAsk = SystemClock.elapsedRealtime();
         boolean unsure = false;
+        hooks.install("mi-wifi question", this::askRouters);
         try {
             List<HomeDevice> devices = ask();
             if (devices != null) {
@@ -174,17 +187,38 @@ final class HomeCards {
                     devices.set(i, d.withOnline(state));
                 }
                 silent = 0;
-                known = devices;
-                save(devices);
-                apply(devices);
+                homes = devices;
+                show();
             } else if (++silent == GIVE_UP_AFTER) {
-                markUnreachable();
+                markUnreachable(false);
             }
         } catch (Throwable t) {
             hooks.failOnce("home cards", t);
         }
         if (unsure) schedule(OfflineCheck.WAIT_MS);
-        else if (pageOpen) schedule(REPEAT_MS);
+    }
+
+    private void show() throws Exception {
+        // Mi WiFi keeps routers for ever, also sold ones. So one is listed only once it was seen online.
+        List<HomeDevice> used = routers.stream().filter(d -> Boolean.TRUE.equals(d.online()) || rows.has(d.cardId()) || rows.hidden(d.cardId())).toList();
+        List<HomeDevice> all = WifiRouters.join(homes, used);
+        known = all;
+        save(all);
+        apply(all);
+    }
+
+    /** The answer comes later, as a message. */
+    private void askRouters() throws Exception {
+        if (!enabled(context, Link.PKG_MI_WIFI)) {
+            if (routers.isEmpty()) return;
+            routers = List.of();
+            show();
+            return;
+        }
+        if (lastAsk - lastRouterAsk < REPEAT_MS - MIN_GAP_MS) return;
+        lastRouterAsk = lastAsk;
+        if (++unanswered > GIVE_UP_AFTER) markUnreachable(true);
+        Link.requestRouters(context);
     }
 
     /** Null means no answer, so the cards stay as they are. */
@@ -241,15 +275,15 @@ final class HomeCards {
         (saved == null ? add : update).invoke(observer, fromJson.invoke(gson, json(d, saved), info));
     }
 
-    /** Xiaomi Home stays silent. Saying "connected" for ever would be wrong. */
-    private void markUnreachable() throws Exception {
-        for (Map.Entry<String, HomeDevice> e : new HashMap<>(shown).entrySet()) {
-            HomeDevice d = e.getValue();
-            String saved = rows.get(e.getKey());
-            if (saved == null || !Boolean.TRUE.equals(d.online())) continue;
+    /** The app stays silent. Saying "connected" for ever would be wrong. */
+    private void markUnreachable(boolean wifi) throws Exception {
+        for (HomeDevice d : known) {
+            String id = d.cardId(), saved = rows.get(id);
+            // The saved card counts: after a restart of My Devices nothing else remembers "connected".
+            if (saved == null || d.fromWifi() != wifi || !new JSONObject(saved).optBoolean("online")) continue;
             HomeDevice off = d.withOnline(false);
             send(off, saved);
-            shown.put(e.getKey(), off);
+            shown.put(id, off);
         }
     }
 
@@ -258,7 +292,7 @@ final class HomeCards {
      * CONNECTED and DISCONNECTED are the states that get a readable text on such a card.
      */
     private String json(HomeDevice d, String saved) throws Exception {
-        String own = CardPicture.uri(hooks, context, d.cardId()), picture = own != null ? own : d.picture();
+        String own = CardPicture.uri(hooks, context, d.cardId()), picture = own != null ? own : d.picture() != null ? d.picture() : OwnRows.NO_PICTURE;
         long now = System.currentTimeMillis();
         boolean online = Boolean.TRUE.equals(d.online());
         return new JSONObject()
@@ -280,6 +314,12 @@ final class HomeCards {
         SharedPreferences prefs = context.getSharedPreferences(OwnRows.FILE, Context.MODE_MULTI_PROCESS);
         String[] target = OwnRows.parseHome(prefs.getString(OwnRows.HOME + cardId, null));
         if (target == null) return false;
+        if (WifiRouters.is(target[0])) {
+            Intent app = enabled(context, Link.PKG_MI_WIFI) ? context.getPackageManager().getLaunchIntentForPackage(Link.PKG_MI_WIFI) : null;
+            if (app == null) return explain(context, cardId);
+            context.startActivity(app.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            return true;
+        }
         if (!enabled(context, Link.PKG_XIAOMI_HOME)) return explain(context, cardId);
         // The same fields Xiaomi Home's own device controls send. Without them its page stays on "Loading".
         context.startActivity(new Intent("com.xiaomi.smarthome.action.viewdevice")
@@ -305,29 +345,5 @@ final class HomeCards {
         context.startActivity(new Intent().setClassName(Hub.OWN_PACKAGE, Hub.OWN_PACKAGE + ".ui.DeviceActivity")
                 .putExtra(Hub.ID, cardId).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
         return true;
-    }
-
-    private final class PageWatcher implements Application.ActivityLifecycleCallbacks {
-        private long last;
-
-        @Override
-        public void onActivityResumed(Activity a) {
-            if (!a.getClass().getSimpleName().equals(HOME_PAGE)) return;
-            long now = SystemClock.elapsedRealtime();
-            long wait = last == 0 ? 0 : Math.max(0, last + MIN_GAP_MS - now);
-            last = now;
-            handler.post(() -> { pageOpen = true; schedule(wait); });
-        }
-
-        @Override
-        public void onActivityPaused(Activity a) {
-            if (a.getClass().getSimpleName().equals(HOME_PAGE)) handler.post(() -> pageOpen = false);
-        }
-
-        @Override public void onActivityCreated(Activity a, Bundle b) { }
-        @Override public void onActivityStarted(Activity a) { }
-        @Override public void onActivityStopped(Activity a) { }
-        @Override public void onActivitySaveInstanceState(Activity a, Bundle b) { }
-        @Override public void onActivityDestroyed(Activity a) { }
     }
 }

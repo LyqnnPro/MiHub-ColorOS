@@ -34,6 +34,7 @@ public final class ModuleEntry extends XposedModule {
             case Link.PKG_FITNESS, Link.PKG_FITNESS_CHINA ->
                     hooks.install("xiaomi-fitness", () -> new XiaomiWearHooks(hooks).install());
             case Link.PKG_XIAOMI_HOME -> hooks.install("xiaomi-home", () -> new XiaomiHomeHooks(hooks).install());
+            case Link.PKG_MI_WIFI -> hooks.install("mi-wifi", () -> new MiWifiHooks(hooks).install());
             case Steps.SHELF -> hooks.install("shelf", () -> new ShelfHooks(hooks).install());
             default -> { }
         }

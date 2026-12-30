@@ -6,6 +6,7 @@
 |---|---|---|
 | Xiaomi Watch S1 | seen working | card, official picture with your watch face, battery, live state, opens Mi Fitness |
 | Xiaomi camera, router (through Xiaomi Home) | seen working | card, official picture, live state, opens Xiaomi Home |
+| Xiaomi and Redmi router (through Mi WiFi) | seen working (model RA67) | card, official picture, live state, opens Mi WiFi. Only routers that are online get a card |
 | AirPods Max | seen working | card, headphone page, battery, noise control, wear detection, every colour as a picture |
 | AirPods, AirPods Pro | recognised | shown by ColorOS, MiHub adds colours and pictures |
 | Xiaomi, Redmi and POCO bands and other watches | built | card, picture, battery, opens Mi Fitness or Zepp Life |

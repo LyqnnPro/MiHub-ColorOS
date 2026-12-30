@@ -33,12 +33,12 @@ import io.github.libxposed.service.XposedServiceHelper;
 /** Everything the pages know: the framework, the hooked apps and the devices. Lives as long as the app. */
 final class Client {
     static final String MY_DEVICES = "com.heytap.mydevices", BLUETOOTH = "com.android.bluetooth",
-            FITNESS = "com.xiaomi.wearable", FITNESS_CHINA = "com.mi.health", HOME = "com.xiaomi.smarthome",
+            FITNESS = "com.xiaomi.wearable", FITNESS_CHINA = "com.mi.health", HOME = "com.xiaomi.smarthome", MI_WIFI = "com.xiaomi.router",
             ZEPP_LIFE = "com.xiaomi.hm.health", EARBUDS = "com.mi.earphone", HUAWEI_HEALTH = "com.huawei.health";
     /** The apps that manage root, with their names. */
     private static final String[][] ROOT_APPS = {{"me.weishu.kernelsu", "KernelSU"}, {"com.rifsxd.ksunext", "KernelSU Next"}, {"com.topjohnwu.magisk", "Magisk"}, {"me.bmax.apatch", "APatch"},
             {"com.sukisu.nova", "SukiSU"}, {"com.sukisu.ultra", "SukiSU"}};
-    static final List<String> SCOPE = List.of(MY_DEVICES, BLUETOOTH, FITNESS, FITNESS_CHINA, HOME);
+    static final List<String> SCOPE = List.of(MY_DEVICES, BLUETOOTH, FITNESS, FITNESS_CHINA, HOME, MI_WIFI);
     /** ColorOS's Shelf. Needed for steps only, so it is no part of the setup. */
     static final String SHELF = dev.ale.mihub.coloros.Steps.SHELF;
     private static final int TRIES = 14;
@@ -514,7 +514,7 @@ final class Client {
             s.append("Framework: ").append(e).append('\n');
         }
         s.append("\nApps\n");
-        for (String p : new String[]{MY_DEVICES, BLUETOOTH, "com.android.systemui", FITNESS, FITNESS_CHINA, HOME, ZEPP_LIFE, EARBUDS})
+        for (String p : new String[]{MY_DEVICES, BLUETOOTH, "com.android.systemui", FITNESS, FITNESS_CHINA, HOME, MI_WIFI, ZEPP_LIFE, EARBUDS})
             s.append("  ").append(p).append(": ").append(version(p) == null ? "-" : version(p)).append('\n');
         s.append("\nParts\n");
         if (reports.isEmpty()) s.append("  no answer from any app\n");

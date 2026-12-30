@@ -104,6 +104,8 @@
     <string name="app_fitness_for">手表和手环</string>
     <string name="app_home">米家</string>
     <string name="app_home_for">摄像头、路由器和智能家居</string>
+    <string name="app_mi_wifi">小米WiFi</string>
+    <string name="app_mi_wifi_for">未添加到米家的路由器</string>
     <string name="app_zepp">Zepp Life</string>
     <string name="app_zepp_for">旧款小米手环和体重秤</string>
     <string name="app_linked">已与 MiHub 连接</string>

@@ -104,6 +104,8 @@
     <string name="app_fitness_for">Watches and bands</string>
     <string name="app_home">Xiaomi Home</string>
     <string name="app_home_for">Cameras, routers and smart home</string>
+    <string name="app_mi_wifi">Mi WiFi</string>
+    <string name="app_mi_wifi_for">Routers that are not in Xiaomi Home</string>
     <string name="app_zepp">Zepp Life</string>
     <string name="app_zepp_for">Older Mi Bands and scales</string>
     <string name="app_linked">Linked with MiHub</string>

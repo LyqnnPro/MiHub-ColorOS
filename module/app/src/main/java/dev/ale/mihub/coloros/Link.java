@@ -5,6 +5,7 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 
@@ -22,12 +23,15 @@ final class Link {
     static final String PKG_ZEPP_LIFE = "com.xiaomi.hm.health";
     static final String PKG_EARBUDS = "com.mi.earphone";
     static final String PKG_XIAOMI_HOME = "com.xiaomi.smarthome";
+    static final String PKG_MI_WIFI = "com.xiaomi.router";
 
     private static final String ACTION_SNAPSHOT = "dev.ale.mihub.coloros.SNAPSHOT";
     private static final String ACTION_CHOICE = "dev.ale.mihub.coloros.CHOICE";
     private static final String ACTION_APPLE = "dev.ale.mihub.coloros.APPLE";
     private static final String ACTION_FINISH = "dev.ale.mihub.coloros.FINISH";
     private static final String ACTION_FACE = "dev.ale.mihub.coloros.FACE";
+    private static final String ACTION_PAGE = "dev.ale.mihub.coloros.PAGE";
+    private static final String ACTION_ROUTERS = "dev.ale.mihub.coloros.ROUTERS";
     private static final String ACTION_REQUEST = "dev.ale.mihub.coloros.REQUEST";
 
     private Link() { }
@@ -44,6 +48,35 @@ final class Link {
     /** @param guarded My Devices only: its cleanup can no longer unpair devices. */
     static void request(Context context, String target, boolean guarded) {
         deliver(context, new Intent(ACTION_REQUEST).setPackage(target).putExtra("guarded", guarded));
+    }
+
+    /**
+     * Starts Mi WiFi in the background if ColorOS allows it. The action is the one its receiver is made for, and without
+     * further content Mi WiFi does nothing on it. Android would keep this message back while Mi WiFi sleeps.
+     */
+    static void requestRouters(Context context) {
+        context.sendBroadcast(new Intent(PKG_MI_WIFI).setClassName(PKG_MI_WIFI, MiWifiHooks.DOOR).putExtra(MiWifiHooks.QUESTION, true)
+                .addFlags(Intent.FLAG_RECEIVER_FOREGROUND), null, BroadcastOptions.makeBasic().setShareIdentityEnabled(true)
+                .setDeferralPolicy(BroadcastOptions.DEFERRAL_POLICY_NONE).toBundle());
+    }
+
+    /** @param pictures by the key of a router */
+    static void routers(Context context, String list, Bundle pictures) {
+        deliver(context, new Intent(ACTION_ROUTERS).setPackage(PKG_MY_DEVICES).putExtra("routers", list).putExtra("pictures", pictures));
+    }
+
+    static void onRouters(Context context, Hooks hooks, Handler handler, java.util.function.BiConsumer<String, Bundle> body) {
+        listen(context, hooks, ACTION_ROUTERS, Set.of(PKG_MI_WIFI), handler, i -> {
+            Bundle pictures = i.getBundleExtra("pictures");
+            if (i.getStringExtra("routers") != null) body.accept(i.getStringExtra("routers"), pictures == null ? Bundle.EMPTY : pictures);
+        });
+    }
+
+    /** The page of My Devices is on the screen. It runs in another process than the device list. */
+    static void page(Context context) { deliver(context, new Intent(ACTION_PAGE).setPackage(PKG_MY_DEVICES)); }
+
+    static void onPage(Context context, Hooks hooks, Handler handler, Runnable body) {
+        listen(context, hooks, ACTION_PAGE, Set.of(PKG_MY_DEVICES), handler, i -> body.run());
     }
 
     /** The watch with its current face, as Mi Fitness shows it. */

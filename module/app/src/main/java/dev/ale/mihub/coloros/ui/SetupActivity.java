@@ -24,7 +24,7 @@ public final class SetupActivity extends Page {
         StringBuilder s = new StringBuilder().append(client.settled).append(client.framework != null).append(client.missingScope())
                 .append(client.linked()).append(client.asleep()).append(client.outdated()).append(client.resting());
         s.append(client.rootApp()).append(otherApps());
-        for (String p : new String[]{Client.MY_DEVICES, Client.FITNESS, Client.FITNESS_CHINA, Client.HOME, Client.ZEPP_LIFE}) s.append(client.version(p)).append(client.hasReport(p));
+        for (String p : new String[]{Client.MY_DEVICES, Client.FITNESS, Client.FITNESS_CHINA, Client.HOME, Client.MI_WIFI, Client.ZEPP_LIFE}) s.append(client.version(p)).append(client.hasReport(p));
         for (String p : otherApps()) s.append(client.version(p));
         return s.toString();
     }
@@ -78,6 +78,7 @@ public final class SetupActivity extends Page {
         boolean china = client.version(Client.FITNESS) == null && client.version(Client.FITNESS_CHINA) != null;
         app(apps, R.string.app_fitness, R.string.app_fitness_for, china ? Client.FITNESS_CHINA : Client.FITNESS);
         app(apps, R.string.app_home, R.string.app_home_for, Client.HOME);
+        app(apps, R.string.app_mi_wifi, R.string.app_mi_wifi_for, Client.MI_WIFI);
         app(apps, R.string.app_zepp, R.string.app_zepp_for, Client.ZEPP_LIFE);
         content.addView(apps);
         content.addView(kit.note(getString(R.string.apps_note)));
@@ -120,6 +121,7 @@ public final class SetupActivity extends Page {
     static int appName(String p) {
         return switch (p) {
             case Client.HOME -> R.string.app_home;
+            case Client.MI_WIFI -> R.string.app_mi_wifi;
             case "com.samsung.android.app.watchmanager" -> R.string.app_samsung;
             case Client.HUAWEI_HEALTH -> R.string.app_huawei;
             case "com.hihonor.health" -> R.string.app_honor;
@@ -185,6 +187,7 @@ public final class SetupActivity extends Page {
             case Client.BLUETOOTH -> getString(R.string.app_bluetooth);
             case Client.FITNESS, Client.FITNESS_CHINA -> getString(R.string.app_fitness);
             case Client.HOME -> getString(R.string.app_home);
+            case Client.MI_WIFI -> getString(R.string.app_mi_wifi);
             case Client.SHELF -> getString(R.string.app_shelf);
             default -> p;
         };
