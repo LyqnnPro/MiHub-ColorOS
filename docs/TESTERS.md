@@ -14,7 +14,7 @@ ColorOS calls the developer unverified. Tap *continue installation*, tick the bo
 | Watch or band of another maker | the app of that maker |
 | Earbuds, headphones, speaker | nothing, only pair them |
 
-Allow *auto launch* for the Xiaomi apps (App info, Battery usage). Otherwise ColorOS puts them to sleep and MiHub has no live data.
+Allow *auto launch* for the Xiaomi apps: search for *Auto launch* in the ColorOS settings and switch them on there. Otherwise ColorOS puts them to sleep and MiHub has no live data.
 
 ## Please test
 1. Does your accessory appear in My Devices and in Quick Settings, with the right name, picture and battery?

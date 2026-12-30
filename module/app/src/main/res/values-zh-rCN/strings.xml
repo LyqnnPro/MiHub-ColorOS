@@ -110,7 +110,7 @@
     <string name="app_zepp_for">旧款小米手环和体重秤</string>
     <string name="app_linked">已与 MiHub 连接</string>
     <string name="app_silent">未运行，因此没有实时数据</string>
-    <string name="app_silent_sum">请打开一次该应用。若要保持连接，请点按此处，进入“耗电管理”并允许自启动。</string>
+    <string name="app_silent_sum">请先打开一次该应用。若要保持连接，请在 ColorOS 设置中搜索“自启动”，并为该应用开启。</string>
     <string name="app_bluetooth">蓝牙</string>
     <string name="app_mydevices">我的设备</string>
 

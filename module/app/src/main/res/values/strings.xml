@@ -110,7 +110,7 @@
     <string name="app_zepp_for">Older Mi Bands and scales</string>
     <string name="app_linked">Linked with MiHub</string>
     <string name="app_silent">Not running, so no live data</string>
-    <string name="app_silent_sum">Open the app once. To keep it linked, tap here, then Battery usage, and allow auto launch.</string>
+    <string name="app_silent_sum">Open the app once. To keep it linked, search for Auto launch in the ColorOS settings and switch the app on there.</string>
     <string name="app_bluetooth">Bluetooth</string>
     <string name="app_mydevices">My Devices</string>
 

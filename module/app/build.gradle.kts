@@ -18,8 +18,8 @@ android {
         applicationId = "dev.ale.mihub.coloros"
         minSdk = 35
         targetSdk = 36
-        versionCode = 119
-        versionName = "1.0.0-beta19"
+        versionCode = 120
+        versionName = "1.0.0-beta20"
     }
     signingConfigs {
         if (signing.containsKey("file")) create("release") {
