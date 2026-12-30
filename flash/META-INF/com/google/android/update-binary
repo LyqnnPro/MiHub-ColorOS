@@ -1,0 +1,9 @@
+#!/sbin/sh
+# Magisk calls this. KernelSU and APatch do not need it.
+umask 022
+OUTFD=$2
+ZIPFILE=$3
+[ -f /data/adb/magisk/util_functions.sh ] || { echo "ui_print Install this zip in your root app" >> "/proc/self/fd/$OUTFD"; exit 1; }
+. /data/adb/magisk/util_functions.sh
+install_module
+exit 0

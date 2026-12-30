@@ -1,0 +1,7 @@
+id=mihub_coloros
+name=MiHub for ColorOS
+version=@VERSION@
+versionCode=@CODE@
+author=LyqnnPro
+description=Installs MiHub and what it needs: Vector, and Zygisk Next if the phone has no Zygisk. To switch MiHub off, open Vector. Removing this module also removes the MiHub app; Vector and Zygisk Next stay.
+updateJson=https://raw.githubusercontent.com/LyqnnPro/MiHub-ColorOS/main/flash/update.json

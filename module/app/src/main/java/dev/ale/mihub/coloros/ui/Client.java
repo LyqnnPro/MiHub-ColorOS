@@ -428,6 +428,9 @@ final class Client {
     // ---- setup state ------------------------------------------------------
 
     /** Installed and switched on. Null otherwise. */
+    /** MiHub came with the zip for root apps. That zip also brings Vector and Zygisk, and its updates come in the root app. */
+    boolean flashed() { return android.provider.Settings.Global.getString(context.getContentResolver(), "mihub_module") != null; }
+
     String version(String packageName) {
         try {
             PackageInfo p = context.getPackageManager().getPackageInfo(packageName, 0);
@@ -506,6 +509,7 @@ final class Client {
         StringBuilder s = new StringBuilder("MiHub ").append(BuildConfig.VERSION_NAME).append('\n');
         s.append(android.os.Build.DISPLAY).append(", Android ").append(android.os.Build.VERSION.RELEASE)
                 .append(" (SDK ").append(android.os.Build.VERSION.SDK_INT).append(")\n");
+        s.append("Installed as: ").append(flashed() ? "module" : "app").append('\n');
         XposedService f = framework;
         try {
             s.append("Framework: ").append(f == null ? "not connected" : f.getFrameworkName() + " " + f.getFrameworkVersion()

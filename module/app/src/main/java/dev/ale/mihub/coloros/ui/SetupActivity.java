@@ -21,7 +21,7 @@ public final class SetupActivity extends Page {
 
     @Override
     protected String key() {
-        StringBuilder s = new StringBuilder().append(client.settled).append(client.framework != null).append(client.missingScope())
+        StringBuilder s = new StringBuilder().append(client.settled).append(client.flashed()).append(client.framework != null).append(client.missingScope())
                 .append(client.linked()).append(client.asleep()).append(client.outdated()).append(client.resting());
         s.append(client.rootApp()).append(otherApps());
         for (String p : new String[]{Client.MY_DEVICES, Client.FITNESS, Client.FITNESS_CHINA, Client.HOME, Client.MI_WIFI, Client.ZEPP_LIFE}) s.append(client.version(p)).append(client.hasReport(p));
@@ -37,6 +37,10 @@ public final class SetupActivity extends Page {
             kit.add(modes, kit.row(R.string.mode_full, R.string.mode_full_sum));
             content.addView(modes);
         }
+        boolean flashed = client.flashed();
+        LinearLayout way = kit.card();
+        kit.add(way, kit.row(flashed ? R.string.way_module : R.string.way_app, flashed ? R.string.way_module_sum : R.string.way_app_sum));
+        content.addView(way);
         content.addView(kit.note(getString(R.string.setup_intro)));
         content.addView(kit.heading(R.string.steps));
         LinearLayout c = kit.card();
@@ -94,6 +98,10 @@ public final class SetupActivity extends Page {
     /** What has to be on the phone before MiHub can be switched on, each with the page of its maker. Done parts take one line. */
     private void need(LinearLayout c, boolean on) {
         String root = client.rootApp();
+        if (!on && client.flashed()) {
+            step(c, R.string.need_all, client.settled ? State.TODO : State.WAIT, getString(client.settled ? R.string.need_module : R.string.checking));
+            return;
+        }
         if (on) {
             step(c, R.string.need_all, State.DONE, root == null ? frameworkName() : root + ", " + frameworkName());
             return;

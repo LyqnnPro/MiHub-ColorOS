@@ -262,4 +262,10 @@
     <string name="credits_framework">框架</string>
     <string name="credits_library">库</string>
     <string name="credits_brands">其他品牌</string>
+    <string name="way_app">以应用方式安装</string>
+    <string name="way_app_sum">MiHub 通过您自行安装的 Vector 运行。更新发布在 GitHub。</string>
+    <string name="way_module">以模块方式安装</string>
+    <string name="way_module_sum">MiHub 刷机包已附带安装 Vector 和 Zygisk。更新会显示在 root 应用中。</string>
+    <string name="version_module">更新会显示在 root 应用中</string>
+    <string name="need_module">Vector 没有响应。请重启手机。若仍如此，请在 root 应用中确认 Vector 和 Zygisk 已启用，或重新刷入 MiHub 包。</string>
 </resources>

@@ -262,4 +262,10 @@
     <string name="credits_framework">Framework</string>
     <string name="credits_library">Library</string>
     <string name="credits_brands">Other brands</string>
+    <string name="way_app">Installed as an app</string>
+    <string name="way_app_sum">MiHub runs through Vector, which you install yourself. Updates are on GitHub.</string>
+    <string name="way_module">Installed as a module</string>
+    <string name="way_module_sum">The MiHub zip brought Vector and Zygisk along. Updates appear in your root app.</string>
+    <string name="version_module">Updates appear in your root app</string>
+    <string name="need_module">Vector does not answer. Restart the phone. If this stays, check in your root app that Vector and Zygisk are on, or flash the MiHub zip again.</string>
 </resources>
