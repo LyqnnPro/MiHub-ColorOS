@@ -1,7 +1,9 @@
 package dev.ale.mihub.coloros;
 
 import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.graphics.Canvas;
 import android.net.Uri;
 import android.os.ParcelFileDescriptor;
 
@@ -9,9 +11,12 @@ import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
 import java.util.Arrays;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 /** The owner's own picture of a device, or a watch with its current face, kept inside My Devices, so its cards and the Quick Settings panel can show it. */
 final class CardPicture {
@@ -80,6 +85,77 @@ final class CardPicture {
         File copy = new File(c.getCacheDir(), "device_image/IMG_mihub_" + name + ".webp");
         if (copy.length() == 0) store(c.getResources().openRawResource(resource), copy);
         return address(hooks, c, copy);
+    }
+
+    private static final String OWN_COPY = "IMG_mihub_own_", TIGHT = "tight_";
+    private static final int TIGHT_LONGEST = 1024;
+    /** File names that were looked at, with the name to show instead. */
+    private static final Map<String, String> TIGHTENED = new ConcurrentHashMap<>();
+
+    /**
+     * ColorOS's headphone widget gives a picture a fixed, small square. The wide empty border of an owner's picture
+     * would make the device smaller still, so the widget gets a copy without it.
+     * @param address of the picture the widget is about to show
+     * @return the address of the copy, or the same address if there is nothing to cut off
+     */
+    static String tight(Context c, String address) throws IOException {
+        int at = address == null ? -1 : address.lastIndexOf('/') + 1;
+        if (c == null || at <= 0 || !address.startsWith(OWN_COPY, at)) return address;
+        String name = address.substring(at);
+        if (!name.matches("[A-Za-z0-9_.]+")) return address;
+        File folder = new File(c.getCacheDir(), "device_image");
+        String known = TIGHTENED.get(name);
+        // Android may have emptied the folder in the meantime.
+        if (known == null || !known.equals(name) && new File(folder, known).length() == 0) {
+            known = cut(new File(folder, name), new File(folder, name.replace(OWN_COPY, OWN_COPY + TIGHT))) ? name.replace(OWN_COPY, OWN_COPY + TIGHT) : name;
+            TIGHTENED.put(name, known);
+        }
+        return address.substring(0, at) + known;
+    }
+
+    private static boolean cut(File from, File to) throws IOException {
+        if (to.length() > 0) return true;
+        BitmapFactory.Options o = new BitmapFactory.Options();
+        o.inJustDecodeBounds = true;
+        BitmapFactory.decodeFile(from.getPath(), o);
+        o.inJustDecodeBounds = false;
+        for (o.inSampleSize = 1; Math.max(o.outWidth, o.outHeight) / o.inSampleSize > TIGHT_LONGEST; ) o.inSampleSize *= 2;
+        Bitmap b = BitmapFactory.decodeFile(from.getPath(), o);
+        if (b == null || !b.hasAlpha()) return false;
+        int w = b.getWidth(), h = b.getHeight(), left = w, top = h, right = 0, bottom = 0;
+        int[] row = new int[w];
+        for (int y = 0; y < h; y++) {
+            b.getPixels(row, 0, w, 0, y, w, 1);
+            for (int x = 0; x < w; x++) {
+                if (row[x] >>> 24 <= 8) continue;
+                left = Math.min(left, x);
+                right = Math.max(right, x + 1);
+                top = Math.min(top, y);
+                bottom = y + 1;
+            }
+        }
+        int[] square = square(left, top, right, bottom, w, h);
+        if (square == null) return false;
+        Bitmap small = Bitmap.createBitmap(square[2], square[2], Bitmap.Config.ARGB_8888);
+        new Canvas(small).drawBitmap(b, -square[0], -square[1], null);
+        File part = File.createTempFile("new", null, to.getParentFile());
+        try {
+            try (OutputStream out = Files.newOutputStream(part.toPath())) {
+                if (!small.compress(Bitmap.CompressFormat.WEBP_LOSSY, 95, out)) return false;
+            }
+            Files.move(part.toPath(), to.toPath(), StandardCopyOption.REPLACE_EXISTING);
+            return true;
+        } finally {
+            Files.deleteIfExists(part.toPath());
+        }
+    }
+
+    /** Left, top and side of a square around the device with a thin border. Null if that gains nothing. */
+    static int[] square(int left, int top, int right, int bottom, int width, int height) {
+        if (right <= left || bottom <= top) return null;
+        int side = Math.round(Math.max(right - left, bottom - top) * 1.05f);
+        if (side >= Math.max(width, height) * 0.97f) return null;
+        return new int[]{(left + right - side) / 2, (top + bottom - side) / 2, side};
     }
 
     private static String address(Hooks hooks, Context c, File f) throws ReflectiveOperationException {

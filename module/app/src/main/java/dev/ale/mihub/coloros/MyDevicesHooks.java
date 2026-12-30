@@ -85,6 +85,7 @@ final class MyDevicesHooks {
         });
         hooks.install("my-devices list icons", () -> widgets.install(device));
         hooks.install("my-devices widget types", () -> widgets.installTypes(device));
+        hooks.install("my-devices widget pictures", () -> widgets.installPictures(device));
         AirPodsCards airPods = new AirPodsCards(hooks);
         hooks.install("airpods switch", airPods::switchOn);
         hooks.install("airpods cards", () -> airPods.install(info));

@@ -63,6 +63,20 @@ final class ListIcons {
         });
     }
 
+    /** The picture on the headphone widget, without its empty border. */
+    void installPictures(Class<?> device) throws Exception {
+        Class<?> data = hooks.find("com.oplus.mydevices.domain.entities.cards.QuickCardDeviceData");
+        Field icon = data.getDeclaredField("icon");
+        if (icon.getType() != String.class) throw new NoSuchFieldException("icon");
+        icon.setAccessible(true);
+        Class<?> maker = hooks.find("com.oplus.mydevices.quickapp.data.QuickCardDeviceDataConverter");
+        hooks.after(Hooks.onlyMethod(maker, data, device, boolean.class), "widget picture", (self, args, result) -> {
+            String now = result == null ? null : (String) icon.get(result), tight = CardPicture.tight(Hooks.appContext(), now);
+            if (tight != null && !tight.equals(now)) icon.set(result, tight);
+            return result;
+        });
+    }
+
     /** Only words every ColorOS widget has a drawing for. Null: ColorOS knows better. */
     static String typeWord(Kind kind) {
         if (kind == null) return null;
