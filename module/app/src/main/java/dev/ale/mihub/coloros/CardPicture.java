@@ -87,7 +87,8 @@ final class CardPicture {
         return address(hooks, c, copy);
     }
 
-    private static final String OWN_COPY = "IMG_mihub_own_", TIGHT = "tight_";
+    static final String OWN_COPY = "IMG_mihub_own_";
+    private static final String TIGHT = "tight_";
     private static final int TIGHT_LONGEST = 1024;
     /** File names that were looked at, with the name to show instead. */
     private static final Map<String, String> TIGHTENED = new ConcurrentHashMap<>();
