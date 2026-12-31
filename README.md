@@ -93,6 +93,13 @@ The zip brings the MiHub app and switches it on. If Vector or Zygisk Next is mis
 
 The zip also switches off the warning that ColorOS shows at high headphone volume. Loud sound for a long time can harm your hearing. The APK alone cannot do this.
 
+<div align="center">
+
+<img src="docs/img/module.webp" width="480" alt="MiHub in the module list of a root app, with the state MiHub is on">
+
+*In your root app: the state of MiHub, and an update button when there is a new version*
+</div>
+
 **Full version by hand:** open *Setup* in MiHub. It shows what is missing and links to the official page of each part. You need, in this order:
 
 1. **Root:** [KernelSU](https://kernelsu.org/guide/installation.html), [KernelSU Next](https://github.com/KernelSU-Next/KernelSU-Next), [Magisk](https://github.com/topjohnwu/Magisk) or [APatch](https://github.com/bmax121/APatch)
