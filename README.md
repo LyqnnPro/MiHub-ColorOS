@@ -27,9 +27,13 @@ OPPO, OnePlus and realme phones show their own accessories beautifully, and ever
 ## How it looks
 <div align="center">
 
-<img src="docs/img/main.webp" width="340" alt="MiHub's main page with a connected Xiaomi watch and its battery">
+<img src="docs/img/main.webp" height="540" alt="MiHub's main page with a connected Xiaomi watch and its battery"> <img src="docs/img/my-devices.webp" height="540" alt="ColorOS's My Devices with two AirPods Max, a Xiaomi watch and a Xiaomi router">
 
-*Your accessories, with connection and battery*
+*MiHub · ColorOS's own My Devices, with your accessories and their real pictures*
+
+<img src="docs/img/widgets.webp" width="560" alt="Home screen widgets: large AirPods Max, a Xiaomi watch, and a wide one with noise cancellation, off and transparency">
+
+*Home screen widgets: a large picture of your headphones, or a wide one with noise control*
 
 <img src="docs/img/airpods.webp" height="440" alt="The page of AirPods Max"> <img src="docs/img/colors.webp" height="440" alt="Five colors of AirPods Max to choose from"> <img src="docs/img/icons.webp" height="440" alt="Icons for Quick Settings">
 
