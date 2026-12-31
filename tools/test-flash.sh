@@ -62,4 +62,20 @@ run "recovery"                     "not_in_recovery" "FINISHED nested CURL APP" 
 run "32 bit"                       "64-bit" "FINISHED nested CURL APP" ARCH=arm
 run "app does not install"         "did_not_install" "FINISHED nested" PM=no
 run "root app too old"             "Zygisk_Next_did_not update_it" "FINISHED $V" MOD=no
+# After a start: name, what the root app must show, then settings for this phone.
+start() {
+    n=$((n + 1)); P=$D/p$n; name=$1 want=$2; shift 2; mkdir -p "$P/data/adb/modules/zygisk_vector" "$P/data/adb/lspd" "$P/data/adb/mihub_module"
+    touch "$P/data/adb/mihub_module/on"; printf 'versionCode=121\ndescription=[old state] Text, [more] text.\n' > "$P/module.prop"
+    for f in parts service; do sed "s#/data/#$P/data/#g; s#^cd .*#cd '$P'#" flash/$f.sh > "$P/$f.sh"; done
+    ( RUNS=yes ON=dev.ale.mihub.coloros; for s in "$@"; do eval "$s"; done
+      printf '#!/bin/sh\n[ "$1" != status ] || { [ %s = yes ]; exit; }\n[ "$2" != ls ] || echo %s\n' $RUNS "$ON" > "$P/data/adb/lspd/cli"; chmod +x "$P/data/adb/lspd/cli"
+      getprop() { echo 1; }; settings() { :; }; su() { :; }; sleep() { :; }; . "$P/service.sh"; wait )
+    [ "$(tail -n 1 "$P/module.prop")" = "description=[$want] Text, [more] text." ] && echo "ok    $name" || echo "FAIL  $name ($(tail -n 1 "$P/module.prop"))"
+}
+start "start: all well"            "✅ MiHub is on" > "$D/s1.txt"
+start "start: Vector off"          "⏸️ Vector is off, MiHub rests" 'touch $P/data/adb/modules/zygisk_vector/disable' > "$D/s2.txt"
+start "start: Vector missing"      "❌ Vector is missing" 'rmdir $P/data/adb/modules/zygisk_vector' > "$D/s3.txt"
+start "start: Vector does not run" "❌ Vector does not run" RUNS=no > "$D/s4.txt"
+start "start: off in Vector"       "⏸️ MiHub is off in Vector" ON= > "$D/s5.txt"
+start "start: first time"          "🔄 Restart the phone once more" 'rm $P/data/adb/mihub_module/on' > "$D/s6.txt"
 wait; cat "$D"/*.txt; ! grep -q "^FAIL" "$D"/*.txt

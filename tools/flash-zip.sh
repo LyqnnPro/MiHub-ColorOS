@@ -6,10 +6,11 @@ python -I -X utf8 - "$apk" <<'P'
 import re, sys, zipfile
 g = open('module/app/build.gradle.kts', encoding='utf8').read()
 v = re.search(r'versionName = "(.*?)"', g)[1]; c = re.search(r'versionCode = (\d+)', g)[1]
-out = f'releases/MiHub-module-{v}.zip'
+out = f'releases/MiHub-{v}-module.zip'
 with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
-    for n in ['META-INF/com/google/android/update-binary', 'META-INF/com/google/android/updater-script', 'module.prop', 'parts.sh', 'customize.sh', 'service.sh', 'uninstall.sh']:
+    for n in ['META-INF/com/google/android/update-binary', 'META-INF/com/google/android/updater-script', 'module.prop', 'parts.sh', 'system.prop', 'customize.sh', 'service.sh', 'uninstall.sh']:
         z.writestr(n, open('flash/' + n, encoding='utf8').read().replace('\r', '').replace('@VERSION@', v).replace('@CODE@', c))
+    z.write('flash/banner.webp', 'banner.webp')
     z.write(sys.argv[1], 'MiHub.apk')
 print(out, zipfile.ZipFile(out).testzip() or 'ok')
 P

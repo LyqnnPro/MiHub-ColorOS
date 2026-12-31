@@ -1,6 +1,9 @@
-# MiHub 1.0.0-beta22
+# MiHub 1.0.1
 
-- New: MiHub tells you when there is a new version. The app opens the download page, the module sends you to your root app.
-- The zip switches on Vector and Zygisk when they were off at the first installation. An update leaves them as they are.
+MiHub is out of beta.
+
+- New: ColorOS no longer warns at high headphone volume. Loud sound for a long time can harm your hearing. Remove the module to get the warning back.
+- New: the module has its own background and shows how MiHub is, for example "MiHub is on".
+- The version says how MiHub was installed: 1.0.1-module or 1.0.1-app.
 
 After the update: restart the phone once.

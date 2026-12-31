@@ -82,14 +82,16 @@ You own an accessory MiHub does not know yet? This small second app shows us how
 | **MiHub** | everyone with ColorOS | [newest version](https://github.com/LyqnnPro/MiHub-ColorOS/releases/latest) |
 | **MiHub Recorder** | testers, any phone with Android 12 or newer | [all versions](https://github.com/LyqnnPro/MiHub-ColorOS/releases?q=recorder) |
 
-**Without root:** install the APK, open MiHub, tap *Allow*. Done.
+**Without root:** install the file that ends in `-app.apk`, open MiHub, tap *Allow*. Done.
 
 **Full version in one step:** your phone needs root ([KernelSU](https://kernelsu.org/guide/installation.html), [KernelSU Next](https://github.com/KernelSU-Next/KernelSU-Next), [Magisk](https://github.com/topjohnwu/Magisk) or [APatch](https://github.com/bmax121/APatch)).
 
-1. Download `MiHub-module` from the [newest version](https://github.com/LyqnnPro/MiHub-ColorOS/releases/latest) and install it as a module in your root app
+1. Download the file that ends in `-module.zip` from the [newest version](https://github.com/LyqnnPro/MiHub-ColorOS/releases/latest) and install it as a module in your root app
 2. Restart the phone and unlock it. If a notification asks for a second restart, do that too. Then open MiHub
 
 The zip brings the MiHub app and switches it on. If Vector or Zygisk Next is missing, it downloads the original from its own page. New versions appear in your root app. Vector and Zygisk still run on the phone, so apps that refuse them still refuse.
+
+The zip also switches off the warning that ColorOS shows at high headphone volume. Loud sound for a long time can harm your hearing. The APK alone cannot do this.
 
 **Full version by hand:** open *Setup* in MiHub. It shows what is missing and links to the official page of each part. You need, in this order:
 
@@ -104,7 +106,7 @@ The zip brings the MiHub app and switches it on. If Vector or Zygisk Next is mis
 ## Undo
 Switch MiHub off in Vector, or uninstall it, and restart. *My Devices* is then as before. If you used your own icon colours, choose the default icon first.
 
-Installed with the zip: remove the module in your root app and restart. The MiHub app goes with it. Vector and Zygisk Next stay, because other modules may use them. Remove them there too if you do not need them.
+Installed with the zip: remove the module in your root app and restart. The MiHub app goes with it. The volume warning comes back. Vector and Zygisk Next stay, because other modules may use them. Remove them there too if you do not need them.
 
 ## Privacy
 No account, no ads, no statistics. MiHub goes online for two things only: when you open the colour page of an Apple device, it loads the pictures from Apple's website. And while MiHub is open, it asks GitHub at most twice a day whether there is a new version. A problem report is a text that you see and send yourself. It has no names, addresses or account data.

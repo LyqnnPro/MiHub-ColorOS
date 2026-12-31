@@ -124,7 +124,7 @@ public final class MainActivity extends Page {
         kit.add(c, kit.row(R.string.setup, 0).value(client.ready() ? getString(R.string.setup_done) : "").opens(() -> go(SetupActivity.class)));
         kit.add(c, kit.row(R.string.help, 0).opens(() -> go(HelpActivity.class)));
         kit.add(c, kit.row(R.string.report, 0).opens(() -> go(ReportActivity.class)));
-        kit.add(c, kit.row(R.string.version, client.flashed() ? R.string.version_module : R.string.version_sum).value(BuildConfig.VERSION_NAME).opens(() -> openLink(REPO + "/releases")));
+        kit.add(c, kit.row(R.string.version, client.flashed() ? R.string.version_module : R.string.version_sum).value(client.ownVersion()).opens(() -> openLink(REPO + "/releases")));
         content.addView(c);
         // The room of a heading, as above every other group.
         View room = kit.heading(R.string.credits);

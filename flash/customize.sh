@@ -67,6 +67,7 @@ else
     ui_print "- The MiHub app is already here"
 fi
 rm -f "$MODPATH/MiHub.apk"
+ui_print "- The warning at high headphone volume is switched off"
 
 if [ -f "$W/zygisk.zip" ]; then
     ui_print "- Installing Zygisk Next"
