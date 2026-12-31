@@ -119,7 +119,7 @@
     <string name="help_bridge_t">How the bridge works</string>
     <string name="help_bridge">ColorOS shows only the brands it knows. A small part of MiHub runs inside My Devices and adds your accessories to its list. Name, picture, battery and state come from Bluetooth and from the Xiaomi apps. A tap opens the page of the device in the app of its maker. Earbuds from Xiaomi, Samsung, Huawei and Honor tell MiHub their battery directly, unless the app of their maker is installed.</string>
     <string name="help_private_t">What stays private</string>
-    <string name="help_private">MiHub has no account and sends nothing about you. It goes online for one thing only: when you open the color page of an Apple device, it loads the pictures from Apple’s website.</string>
+    <string name="help_private">MiHub has no account and sends nothing about you. It goes online for two things only: when you open the color page of an Apple device, it loads the pictures from Apple’s website. And while it is open, it asks GitHub at most twice a day whether there is a new version.</string>
     <string name="help_gone_t">If you remove a Xiaomi app</string>
     <string name="help_gone">Bluetooth devices stay, but without live data. Cameras and routers disappear until Xiaomi Home is back. Your pairings are never touched.</string>
     <string name="help_undo_t">How to undo everything</string>
@@ -268,4 +268,13 @@
     <string name="way_module_sum">The MiHub zip brought Vector and Zygisk along. Updates appear in your root app.</string>
     <string name="version_module">Updates appear in your root app</string>
     <string name="need_module">Vector does not answer. Restart the phone. If this stays, check in your root app that Vector and Zygisk are on, or flash the MiHub zip again.</string>
+    <string name="update">Update</string>
+    <string name="update_title">MiHub %1$s is here</string>
+    <string name="update_app_sum">Tap to download the new version</string>
+    <string name="update_module_sum">Tap to see how. It comes in your root app</string>
+    <string name="update_app">Download the APK from the page of MiHub on GitHub and open it. Your settings stay.</string>
+    <string name="update_module">Open %1$s, go to the modules and tap Update at MiHub for ColorOS. Then restart the phone. Your settings stay.</string>
+    <string name="update_get">Open the download page</string>
+    <string name="update_root_app">your root app</string>
+    <string name="later">Later</string>
 </resources>

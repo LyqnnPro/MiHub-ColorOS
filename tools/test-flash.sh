@@ -30,7 +30,7 @@ printf '#!/bin/sh\n[ "\$1" != -V ] || { echo "ksud 3.0.0 (uapi: %s)"; exit; }\n[
 . "\$MODPATH/customize.sh"
 echo FINISHED
 S
-    ); log=$(cat "$P/log" 2>/dev/null | tr '\n' ' '); [ ! -e "$P/data/adb/modules_update/zygisksu" ] || log="$log nested zygisk.zip"; [ ! -e "$P/data/adb/modules_update/zygisk_vector" ] || log="$log nested vector.zip"; all="$out
+    ); [ ! -e "$P/data/adb/modules/zygisk_vector/disable" ] || echo VECTOROFF >> "$P/log"; log=$(cat "$P/log" 2>/dev/null | tr '\n' ' '); [ ! -e "$P/data/adb/modules_update/zygisksu" ] || log="$log nested zygisk.zip"; [ ! -e "$P/data/adb/modules_update/zygisk_vector" ] || log="$log nested vector.zip"; all="$out
 LOG $log"; ok=yes
     for w in $want; do printf '%s' "$all" | grep -q -- "$(echo $w | tr _ ' ')" || { ok="missing: $w"; break; }; done
     for w in $not; do ! printf '%s' "$all" | grep -q -- "$(echo $w | tr _ ' ')" || { ok="unwanted: $w"; break; }; done
@@ -50,8 +50,9 @@ run "own Zygisk of the root app"   "FINISHED Zygisk_is_already $V" "$Z" OWNZ=tru
 run "all there already"            "FINISHED Vector_is_already Zygisk_is_already" "nested CURL" "module zygisksu" "module zygisk_vector"
 run "other Zygisk"                 "FINISHED $V" "$Z" "module rezygisk"
 run "newer app stays"              "FINISHED already_here" "LOG_.*APP" HAVE=130
-run "Vector switched off"          "Vector_is_switched_off was_not" "FINISHED nested CURL APP" "module zygisk_vector" 'touch $P/data/adb/modules/zygisk_vector/disable'
-run "Zygisk switched off"          "Zygisk_module_is_switched_off" "FINISHED nested CURL APP" "module zygisksu" 'touch $P/data/adb/modules/zygisksu/disable'
+run "first install, Vector off"    "FINISHED Vector_was_switched_off APP" "VECTOROFF nested_vector stays_off" "module zygisk_vector" 'touch $P/data/adb/modules/zygisk_vector/disable'
+run "update, Vector off stays off"  "FINISHED VECTOROFF stays_off APP" "nested CURL on_again" "module zygisksu" "module mihub_coloros" "module zygisk_vector" 'touch $P/data/adb/modules/zygisk_vector/disable'
+run "first install, Zygisk off"    "FINISHED Zygisk_was_switched_off" "$Z" "module zygisksu" 'touch $P/data/adb/modules/zygisksu/disable'
 run "no internet"                  "could_not_be_downloaded" "FINISHED nested LOG_.*APP" NET=no
 run "changed download"             "not_the_original" "FINISHED nested LOG_.*APP" NET=bad
 run "no internet, files in Download" "FINISHED taken_from_Download $Z $V" "CURL" NET=no 'cp $P/zy $P/sdcard/Download/Zygisk-Next-1.5.4-905-8e766fa-release.zip' 'cp $P/ve $P/sdcard/Download/Vector-v2.2-3080-Release.zip'

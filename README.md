@@ -107,7 +107,7 @@ Switch MiHub off in Vector, or uninstall it, and restart. *My Devices* is then a
 Installed with the zip: remove the module in your root app and restart. The MiHub app goes with it. Vector and Zygisk Next stay, because other modules may use them. Remove them there too if you do not need them.
 
 ## Privacy
-No account, no ads, no statistics. MiHub goes online for one thing only: when you open the colour page of an Apple device, it loads the pictures from Apple's website. A problem report is a text that you see and send yourself. It has no names, addresses or account data.
+No account, no ads, no statistics. MiHub goes online for two things only: when you open the colour page of an Apple device, it loads the pictures from Apple's website. And while MiHub is open, it asks GitHub at most twice a day whether there is a new version. A problem report is a text that you see and send yourself. It has no names, addresses or account data.
 
 **Steps** are off until you agree. Then MiHub reads today's steps, distance and calories from Android's Health Connect when the ColorOS step card asks, and gives them only to that card. MiHub stores nothing and sends nothing.
 

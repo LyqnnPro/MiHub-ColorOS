@@ -31,13 +31,38 @@ public final class MainActivity extends Page {
 
     @Override
     protected String key() {
-        return client.pictureChanges + "|" + client.settled + "|" + client.basic() + Local.allowed(this) + client.asleep() + client.linked() + client.loaded + client.outdated() + client.resting() + client.missingScope() + all + StepsProvider.on(this) + StepsProvider.allowed(this) + client.shelfTicked() + client.hasReport(Client.SHELF) + client.devices;
+        return Updates.newer(this) + "|" + client.pictureChanges + "|" + client.settled + "|" + client.basic() + Local.allowed(this) + client.asleep() + client.linked() + client.loaded + client.outdated() + client.resting() + client.missingScope() + all + StepsProvider.on(this) + StepsProvider.allowed(this) + client.shelfTicked() + client.hasReport(Client.SHELF) + client.devices;
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        client.askForUpdate();
+    }
+
+    /** The app comes from GitHub, the module from the root app. */
+    private void update(Updates.Version v) {
+        String title = getString(R.string.update_title, v.name());
+        if (!client.flashed()) {
+            message(title, getString(R.string.update_app), R.string.update_get, () -> openLink(REPO + "/releases/tag/v" + v.name()), R.string.later, () -> { });
+            return;
+        }
+        String root = client.rootPackage();
+        if (root == null) message(title, getString(R.string.update_module, getString(R.string.update_root_app)), R.string.ok, null, 0, null);
+        else message(title, getString(R.string.update_module, client.rootApp()), R.string.open_root_app, () -> openApp(root), R.string.later, () -> { });
     }
 
     @Override
     protected void build() {
         content.addView(hero());
         content.addView(state());
+        Updates.Version news = Updates.newer(this);
+        if (news != null) {
+            LinearLayout c = kit.card();
+            kit.add(c, kit.row(R.string.update, client.flashed() ? R.string.update_module_sum : R.string.update_app_sum).value(news.name()).opens(() -> update(news)));
+            content.addView(c);
+            if (Updates.firstTime(this, news)) content.post(() -> { if (!isFinishing() && !isDestroyed()) update(news); });
+        }
         List<Device> shown = new ArrayList<>(), hidden = new ArrayList<>(), stock = new ArrayList<>(), apple = new ArrayList<>();
         for (Device d : client.devices) (Finishes.model(this, d) != null ? apple : d.fromColorOs() ? stock : d.shown() ? shown : hidden).add(d);
         shown.sort(java.util.Comparator.comparing(d -> !d.connected()));

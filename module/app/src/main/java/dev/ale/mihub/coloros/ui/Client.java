@@ -114,6 +114,13 @@ final class Client {
 
     private void changed() { main.post(() -> listeners.forEach(Runnable::run)); }
 
+    /** In its own thread: a slow connection must not hold up the pictures. */
+    void askForUpdate() {
+        new Thread(() -> {
+            if (Updates.ask(context)) changed();
+        }, "MiHubUpdate").start();
+    }
+
     /** Looks for the hooked apps again. Called whenever a page comes to the front. */
     void connect() {
         worker.post(() -> {

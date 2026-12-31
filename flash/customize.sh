@@ -50,15 +50,16 @@ if [ ! "$KSU" ] && [ ! "$APATCH" ]; then
     fi
 fi
 vector=$(state zygisk_vector)
-[ $zygisk != off ] || stop "Your Zygisk module is switched off." "Switch it on in your root app and flash again."
-[ "$vector" != off ] || stop "Vector is switched off on this phone." "Switch it on in your root app and flash again."
+# A first install switches on what MiHub needs. An update leaves it off: then the owner wants it off, for example for a game.
+first=yes; [ ! -f "$M/mihub_coloros/module.prop" ] || [ -e "$M/mihub_coloros/remove" ] || first=
 
 rm -rf "$W"; mkdir -p "$W" || stop "No space on the phone."
-if [ $zygisk = on ]; then ui_print "- Zygisk is already here"; elif [ ! "$builtin" ]; then fetch "$ZYGISK_URL" $ZYGISK_SUM "$W/zygisk.zip"; fi
-if [ "$vector" = on ]; then ui_print "- Vector is already here"; else fetch "$VECTOR_URL" $VECTOR_SUM "$W/vector.zip"; fi
+if [ $zygisk != missing ]; then ui_print "- Zygisk is already here"; elif [ ! "$builtin" ]; then fetch "$ZYGISK_URL" $ZYGISK_SUM "$W/zygisk.zip"; fi
+if [ "$vector" != missing ]; then ui_print "- Vector is already here"; else fetch "$VECTOR_URL" $VECTOR_SUM "$W/vector.zip"; fi
 
 if [ "${have:-0}" -lt "$new" ]; then
     ui_print "- Installing the MiHub app"
+    [ "$have" ] || rm -f "$KEEP/on"   # a new app has to be switched on in Vector again
     cp "$MODPATH/MiHub.apk" /data/local/tmp/MiHub.apk; chmod 644 /data/local/tmp/MiHub.apk
     said=$(pm install -r /data/local/tmp/MiHub.apk 2>&1); rm -f /data/local/tmp/MiHub.apk
     [ "$(app_code $APP)" = "$new" ] || stop "Android did not install the MiHub app: $said"
@@ -80,9 +81,18 @@ if [ -f "$W/vector.zip" ]; then
     add_module "$W/vector.zip" zygisk_vector || stop "Vector did not install, the reason is above."
 fi
 rm -rf "$W"
+if [ "$first" ]; then
+    for m in zygisksu rezygisk zygisk_vector; do
+        [ "$(state $m)" = off ] || continue
+        rm -f "$M/$m/disable"; [ $m = zygisk_vector ] && m=Vector || m=Zygisk
+        ui_print "- $m was switched off. It is on again, MiHub needs it"
+    done
+fi
 
 ui_print " "
-if [ -e "$KEEP/on" ] || switch_on; then
+if [ "$(state zygisk_vector)" = off ]; then
+    ui_print "- Vector is switched off and stays off. MiHub rests until you switch it on."
+elif [ -e "$KEEP/on" ] || switch_on; then
     ui_print "- Restart the phone. Then open MiHub."
 else
     ui_print "- Restart the phone and unlock it."

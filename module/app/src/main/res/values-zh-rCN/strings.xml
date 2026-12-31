@@ -119,7 +119,7 @@
     <string name="help_bridge_t">桥接如何工作</string>
     <string name="help_bridge">ColorOS 只显示它认识的品牌。MiHub 的一小部分在“我的设备”中运行，把你的配件加入列表。名称、图片、电量和状态来自蓝牙和小米应用。点按会在相应品牌的应用中打开设备页面。小米、三星、华为和荣耀耳机会直接把电量告诉 MiHub，除非已安装其品牌应用。</string>
     <string name="help_private_t">隐私</string>
-    <string name="help_private">MiHub 不需要账号，也不会发送你的任何信息。仅在你打开 Apple 设备的颜色页面时，才会联网从 Apple 网站加载图片。</string>
+    <string name="help_private">MiHub 不需要账号，也不会发送你的任何信息。仅在两种情况下联网：打开 Apple 设备的颜色页面时，从 Apple 网站加载图片；以及 MiHub 打开期间，每天最多两次向 GitHub 查询是否有新版本。</string>
     <string name="help_gone_t">如果卸载小米应用</string>
     <string name="help_gone">蓝牙设备会保留，但没有实时数据。摄像头和路由器会消失，直到重新安装米家。配对不会受到影响。</string>
     <string name="help_undo_t">如何全部还原</string>
@@ -268,4 +268,13 @@
     <string name="way_module_sum">MiHub 刷机包已附带安装 Vector 和 Zygisk。更新会显示在 root 应用中。</string>
     <string name="version_module">更新会显示在 root 应用中</string>
     <string name="need_module">Vector 没有响应。请重启手机。若仍如此，请在 root 应用中确认 Vector 和 Zygisk 已启用，或重新刷入 MiHub 包。</string>
+    <string name="update">更新</string>
+    <string name="update_title">MiHub %1$s 已发布</string>
+    <string name="update_app_sum">点按下载新版本</string>
+    <string name="update_module_sum">点按查看方法，在 root 应用中更新</string>
+    <string name="update_app">请从 GitHub 上的 MiHub 页面下载 APK 并打开。您的设置会保留。</string>
+    <string name="update_module">打开 %1$s，进入模块页面，在 MiHub for ColorOS 处点按更新，然后重启手机。您的设置会保留。</string>
+    <string name="update_get">打开下载页面</string>
+    <string name="update_root_app">您的 root 应用</string>
+    <string name="later">以后</string>
 </resources>
