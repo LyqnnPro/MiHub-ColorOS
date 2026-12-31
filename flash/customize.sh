@@ -35,6 +35,12 @@ have=$(app_code $APP); new=$(sed -n 's/^versionCode=//p' "$MODPATH/module.prop")
 
 zygisk=missing
 for m in zygisksu rezygisk; do s=$(state $m); [ "$s" = missing ] || zygisk=$s; done
+# Some root apps bring their own Zygisk.
+if [ $zygisk != on ] && [ "$KSU" ]; then
+    case "$(/data/adb/ksud zygisk status 2> /dev/null)" in *'"enabled":true'*) zygisk=on ;; esac
+fi
+level=$(/data/adb/ksud -V 2> /dev/null | sed -n 's/.*uapi: *\([0-9]*\).*/\1/p')
+[ ! "$KSU" ] || [ "${KSU_UAPI_VER:-${level:-0}}" -ge 7 ] || { ZYGISK_URL=$ZYGISK_OLD_URL; ZYGISK_SUM=$ZYGISK_OLD_SUM; }
 builtin=
 if [ ! "$KSU" ] && [ ! "$APATCH" ]; then
     if [ $zygisk = missing ]; then
