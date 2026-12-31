@@ -21,10 +21,12 @@ fetch() {
     curl -fsSL --connect-timeout 20 --max-time 180 --retry 2 -o "$3" "$1" 2> /dev/null
     good "$3" "$2" || stop "$f could not be downloaded, or is not the original file." "Check the internet connection, or put that file into Download, and flash again."
 }
+# The other installers write a lot. Their text is shown only if something went wrong.
 add_module() {
-    if [ "$KSU" ]; then /data/adb/ksud module install "$1"; elif [ "$APATCH" ]; then /data/adb/apd module install "$1"; else magisk --install-module "$1"; fi 2>&1 |
-        while IFS= read -r l; do ui_print "    $l"; done
-    [ "$(state "$2")" = on ]
+    if [ "$KSU" ]; then /data/adb/ksud module install "$1"; elif [ "$APATCH" ]; then /data/adb/apd module install "$1"; else magisk --install-module "$1"; fi > "$W/log" 2>&1
+    [ "$(state "$2")" = on ] && return
+    tail -n 15 "$W/log" | while IFS= read -r l; do ui_print "    $l"; done
+    return 1
 }
 
 [ "$BOOTMODE" = true ] || stop "Please install this zip in your root app, not in recovery."

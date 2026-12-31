@@ -30,7 +30,7 @@ printf '#!/bin/sh\n[ "\$1" != -V ] || { echo "ksud 3.0.0 (uapi: %s)"; exit; }\n[
 . "\$MODPATH/customize.sh"
 echo FINISHED
 S
-    ); log=$(cat "$P/log" 2>/dev/null | tr '\n' ' '); all="$out
+    ); log=$(cat "$P/log" 2>/dev/null | tr '\n' ' '); [ ! -e "$P/data/adb/modules_update/zygisksu" ] || log="$log nested zygisk.zip"; [ ! -e "$P/data/adb/modules_update/zygisk_vector" ] || log="$log nested vector.zip"; all="$out
 LOG $log"; ok=yes
     for w in $want; do printf '%s' "$all" | grep -q -- "$(echo $w | tr _ ' ')" || { ok="missing: $w"; break; }; done
     for w in $not; do ! printf '%s' "$all" | grep -q -- "$(echo $w | tr _ ' ')" || { ok="unwanted: $w"; break; }; done
