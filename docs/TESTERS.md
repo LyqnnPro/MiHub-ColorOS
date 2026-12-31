@@ -48,4 +48,5 @@ A separate small app for any phone with Android 12 or newer. **No root, no Vecto
 - After three crashes MiHub stops itself in that app for a day.
 - Undo: choose the default icon where you used *My color*, switch MiHub off in Vector, restart, uninstall.
 - A game or banking app closes right after you open it: some apps refuse to run when they notice Vector or root. This is their choice, not a fault of MiHub. Switch Vector off in your root app and restart, then the app runs again. MiHub rests until you switch Vector on again.
+- The zip says that a file could not be downloaded: put that file into *Download* yourself, from the page of its maker, and install the zip again. It checks that the file is the original.
 - The phone does not start properly: use the safe mode of your root solution. It switches all modules off.

@@ -9,10 +9,12 @@ m=${MODULE:-app}
 case $m in recorder) tag=recorder-v title="MiHub Recorder" file=MiHub-Recorder ;; *) tag=v title=MiHub file=MiHub ;; esac
 v=$(sed -n 's/.*versionName = "\(.*\)".*/\1/p' module/$m/build.gradle.kts)
 gh release view "$tag$v" > /dev/null 2>&1 && { echo "$tag$v exists, raise the version"; exit 1; }
+[ $m = recorder ] || grep -q "\"version\": \"$v\"" flash/update.json || { echo "flash/update.json is not at $v"; exit 1; }
 sh tools/build.sh || exit 1
+zip=; [ $m = recorder ] || { sh tools/test-flash.sh | grep FAIL && exit 1; sh tools/flash-zip.sh || exit 1; zip=releases/MiHub-module-$v.zip; }
 git push -q origin main || exit 1
 mkdir -p releases; n=releases/$file-$v
 cp module/$m/build/outputs/apk/release/$m-release.apk "$n.apk" && cp docs/TESTERS.md releases/ || exit 1
 # GitHub shows only one release on the front page, and never a pre-release. That place belongs to the newest MiHub, beta or not.
 case $m in recorder) kind=--prerelease ;; *) kind=--latest ;; esac
-gh release create "$tag$v" "$n.apk" releases/TESTERS.md $kind --target "$(git rev-parse HEAD)" --title "$title $v" --notes "$1"
+gh release create "$tag$v" "$n.apk" $zip releases/TESTERS.md $kind --target "$(git rev-parse HEAD)" --title "$title $v" --notes "$1"
