@@ -274,7 +274,7 @@
     <string name="update_module_sum">点按查看方法，在 root 应用中更新</string>
     <string name="update_app">请从 GitHub 上的 MiHub 页面下载 APK 并打开。您的设置会保留。</string>
     <string name="update_module">打开 %1$s，进入模块页面，在 MiHub for ColorOS 处点按更新，然后重启手机。您的设置会保留。</string>
-    <string name="update_get">打开下载页面</string>
+    <string name="update_get">下载</string>
     <string name="update_root_app">您的 root 应用</string>
     <string name="later">以后</string>
 </resources>

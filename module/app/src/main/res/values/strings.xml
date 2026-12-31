@@ -274,7 +274,7 @@
     <string name="update_module_sum">Tap to see how. It comes in your root app</string>
     <string name="update_app">Download the APK from the page of MiHub on GitHub and open it. Your settings stay.</string>
     <string name="update_module">Open %1$s, go to the modules and tap Update at MiHub for ColorOS. Then restart the phone. Your settings stay.</string>
-    <string name="update_get">Open the download page</string>
+    <string name="update_get">Download</string>
     <string name="update_root_app">your root app</string>
     <string name="later">Later</string>
 </resources>
